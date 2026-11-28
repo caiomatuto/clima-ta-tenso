@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queimadas em Marília</title>
+<script>window.FORMATO = "celular";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --fg: #161616; --muted: #74716b; --line: #e6e3dd;
+  --red: #e3001b; --pale: #ffb3b3; --btn: #f3f2ee;
+  --page: #ebe9e4; --card: #ffffff; --soft: #f3f2ee; --hl: #ffe3de;
+  --sh: 0 1px 2px rgba(40,30,20,.05), 0 6px 18px rgba(40,30,20,.05);
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--page); font-family: var(--font); color: var(--fg); overflow: hidden; }
+#palco { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; background: var(--page); transform-origin: center;
+  display: grid; grid-template-columns: 1010px 1fr; grid-template-rows: auto 1fr; gap: 20px; padding: 20px 28px 24px; }
+
+/* ---------- topo ---------- */
+.topo { grid-column: 1 / -1; background: var(--card); border-radius: 26px; box-shadow: var(--sh); padding: 12px 16px 6px; display: flex; flex-direction: column; gap: 6px; }
+.linha1 { display: flex; align-items: center; gap: 10px; }
+.grupo { display: flex; gap: 2px; align-items: center; }
+#modos, #anos { background: var(--soft); border-radius: 999px; padding: 4px; }
+.tit { font-size: 12px; color: var(--muted); margin: 0 6px 0 10px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+button { font: inherit; font-size: 17px; font-weight: 600; border: 0; background: var(--soft); color: var(--fg);
+  border-radius: 999px; padding: 9px 15px; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+button:hover { background: #e7e5df; }
+#modos button, #anos button { background: transparent; }
+#modos button:hover, #anos button:hover { background: rgba(0,0,0,.05); }
+button[aria-pressed="true"], #modos button[aria-pressed="true"], #anos button[aria-pressed="true"] { background: var(--fg); color: #fff; }
+button:disabled { opacity: .35; cursor: default; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+#inicio { width: 46px; height: 46px; padding: 0; font-size: 22px; line-height: 1; border-radius: 50%; flex: none; }
+#play { background: var(--fg); color: #fff; }
+#ant, #prox { width: 42px; padding-left: 0; padding-right: 0; }
+.nav { margin-left: auto; }
+.trilho { position: relative; padding: 0 4px; }
+.trilho.off { visibility: hidden; }
+input[type=range] { width: 100%; height: 26px; accent-color: var(--red); margin: 0; display: block; }
+.ticks { position: relative; height: 20px; font-size: 14px; color: var(--muted); margin: 0 6px; }
+.ticks span { position: absolute; transform: translateX(-50%); top: 0; }
+
+/* ---------- pop-up de metodologia ---------- */
+.met { position: absolute; inset: 0; z-index: 20; background: rgba(20,20,20,.55); display: flex; align-items: center; justify-content: center; }
+.met[hidden] { display: none; }
+.metcaixa { position: relative; width: 1680px; max-height: 960px; overflow: auto; background: #fff; border-radius: 18px; padding: 44px 56px 40px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.metfecha { position: absolute; right: 28px; top: 26px; font-size: 19px; }
+.metcaixa h2 { margin: 0 0 24px; font-size: 46px; font-weight: 900; }
+.metsat { display: grid; grid-template-columns: 460px 1fr; column-gap: 40px; align-items: start; margin-top: 30px; padding-top: 28px; border-top: 2px solid var(--line); }
+.satsvg { width: 460px; height: auto; display: block; border-radius: 14px; }
+.satsvg text { font-family: var(--font); }
+.satinfo h3 { margin: 10px 0 8px; font-size: 28px; font-weight: 900; }
+.satinfo p { margin: 0; font-size: 19px; line-height: 1.5; color: #2a2a2a; }
+.mettag.escuro { background: var(--fg); }
+.satfatos { margin: 14px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+.satfatos div { border-left: 3px solid var(--red); padding-left: 12px; }
+.satfatos div:last-child { grid-column: 1 / -1; }
+.satfatos dt { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.satfatos dd { margin: 2px 0 0; font-size: 18px; line-height: 1.4; }
+.metcols { display: grid; grid-template-columns: 1fr 560px; column-gap: 48px; align-items: start; }
+.metpassos section { margin-bottom: 22px; }
+.metpassos h3 { margin: 0 0 6px; font-size: 25px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+.metpassos h3 span { width: 36px; height: 36px; border-radius: 50%; background: var(--fg); color: #fff; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.metpassos p { margin: 0; font-size: 19px; line-height: 1.5; color: #2a2a2a; padding-left: 48px; }
+.metpassos .metlim { padding: 14px 18px; background: #f4f4f4; border-radius: 10px; font-size: 17px; }
+.metref { background: #fff4f4; border: 3px solid var(--red); border-radius: 16px; padding: 26px 30px 24px; }
+.mettag { display: inline-block; background: var(--red); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.metref h3 { margin: 12px 0 4px; font-size: 28px; font-weight: 900; line-height: 1.15; }
+.metcomo { margin: 0 0 8px; font-size: 17px; color: var(--muted); }
+.ref { margin-top: 16px; padding-top: 16px; border-top: 1px solid #f1c4c4; }
+.refnome { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 14px; }
+.refnome .ico { width: 56px; height: 56px; flex: none; }
+.refnome small { font-weight: 600; color: var(--muted); font-size: 18px; }
+.refval { font-size: 50px; font-weight: 900; color: var(--red); line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.refval small { font-size: 22px; color: #333; font-weight: 700; }
+.ref p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; color: #333; }
+.metha { margin: 18px 0 0; font-size: 16px; color: var(--muted); }
+
+/* ---------- esquerda: título, indicadores e gráfico ---------- */
+.esq { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+.cabeca { display: flex; flex-direction: column; gap: 16px; }
+.tituloRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 2px 6px 0; }
+.sobre { font-size: 16px; color: var(--muted); font-weight: 500; }
+h1 { margin: 2px 0 0; font-size: 58px; line-height: 1; font-weight: 600; letter-spacing: -.025em; }
+.chip { background: var(--card); border-radius: 22px; padding: 10px 22px 12px; box-shadow: var(--sh); text-align: right; }
+.chipLbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.data { display: flex; align-items: baseline; justify-content: flex-end; gap: 10px; margin-top: 2px; }
+.dia { white-space: nowrap; font-size: 54px; font-weight: 600; line-height: 1; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.dia.longo { font-size: 54px; }
+.ano { font-size: 28px; font-weight: 500; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+.tile { position: relative; background: var(--card); border-radius: 26px; padding: 20px 22px 18px; box-shadow: var(--sh); display: flex; flex-direction: column; min-width: 0; min-height: 222px; }
+.tile.destaque { background: var(--hl); }
+.tcab { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; line-height: 1.2; }
+.tico { width: 38px; height: 38px; border-radius: 50%; background: var(--card); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.tico svg { width: 22px; height: 22px; }
+.tlbl { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.ha { margin-top: auto; padding-top: 14px; font-size: 66px; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ha small, .eq b small { font-size: 20px; font-weight: 500; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+.rot { font-size: 16px; color: #4a4843; margin-top: 6px; }
+.lado { font-size: 15px; color: var(--muted); line-height: 1.4; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.lado b { color: var(--fg); font-weight: 600; }
+.equiv { display: contents; }
+.eq .ico { position: absolute; right: 18px; top: 16px; width: 54px; height: 54px; }
+.eq .tcab { padding-right: 60px; }
+.ico { display: block; }
+.eq b { margin-top: auto; padding-top: 14px; font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tnota { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+.equiv .tile { transition: opacity .3s; }
+.equiv.off .tile { opacity: .4; }
+.graf { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; background: var(--card); border-radius: 26px; box-shadow: var(--sh); padding: 20px 24px 12px; }
+.graf h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+.gcab { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#foco { font-size: 15px; padding: 8px 14px; }
+.graf .exp { font-size: 15px; color: var(--muted); margin: 2px 0 6px; }
+.graf svg { display: block; width: 100%; flex: 1; min-height: 0; overflow: visible; cursor: pointer; }
+.graf svg text { font-family: var(--font); }
+/* dica (tooltip) do gráfico em tela cheia */
+#dica { display: none; position: absolute; z-index: 3; width: 560px; background: #fff; border: 1px solid var(--line); border-radius: 22px;
+  padding: 18px 22px 16px; box-shadow: 0 16px 40px rgba(40,30,20,.16); pointer-events: none; transition: left .2s, top .2s; }
+#palco.foco #dica.on { display: block; }
+#dica .dt { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+#dica .per { font-size: 28px; font-weight: 600; margin-top: 2px; }
+#dica .val { font-size: 58px; font-weight: 600; color: var(--red); line-height: 1.05; margin-top: 8px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+#dica .sub { font-size: 18px; color: #4a4843; }
+#dica .eqs { margin-top: 14px; padding: 14px 16px; background: var(--soft); border-radius: 16px; display: grid; grid-template-columns: 52px auto 1fr; column-gap: 12px; row-gap: 8px; align-items: center; }
+#dica .eqs .ico { width: 52px; height: 52px; }
+#dica .eqs b { font-size: 54px; line-height: 1; font-weight: 600; color: var(--fg); text-align: right; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+#dica .eqs span { font-weight: 600; font-size: 22px; line-height: 1.15; }
+#dica .eqtit2 { grid-column: 1 / -1; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+#dica .extra { margin-top: 10px; font-size: 17px; color: var(--muted); }
+#palco.foco .graf svg text.rot-atual { display: none; }
+/* foco no gráfico: ocupa toda a área abaixo dos controles */
+#palco.foco .esq { grid-column: 1 / -1; }
+#palco.foco .cabeca, #palco.foco .dir { display: none; }
+#palco.foco .graf { padding: 26px 40px 18px; }
+#palco.foco .graf h2 { font-size: 36px; }
+#palco.foco .graf .exp { font-size: 20px; }
+#palco.foco #foco { font-size: 18px; }
+
+/* ---------- direita: mapa ---------- */
+.dir { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 24px; min-height: 0; background: var(--card); border-radius: 26px; box-shadow: var(--sh); padding: 22px; }
+.mapa { position: relative; height: 100%; aspect-ratio: var(--ar); justify-self: end; overflow: hidden; border-radius: 18px; background: var(--soft); touch-action: none; }
+#zoom { position: absolute; inset: 0; transform-origin: 0 0; cursor: grab; }
+#zoom.arrastando { cursor: grabbing; }
+.mapa.semzoom [data-zz] { display: none; }
+.mapa.semzoom #zoom { cursor: default; }
+.mapa img, .mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa img { image-rendering: auto; user-select: none; -webkit-user-drag: none; }
+#rotulos text { font-family: var(--font); paint-order: stroke; stroke: #fff; stroke-linejoin: round; pointer-events: none; }
+#rotulos .sede { font-weight: 800; fill: #000; letter-spacing: .04em; }
+#rotulos .distrito { font-weight: 700; fill: #141414; }
+#rotulos .vizinho { font-weight: 500; font-style: italic; fill: #444; letter-spacing: .03em; }
+#rotulos circle { fill: #141414; stroke: #fff; }
+#rotulos.off { display: none; }
+.zoomctl { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+.zoomctl button { width: 48px; height: 48px; padding: 0; border-radius: 14px; font-size: 26px; line-height: 1; background: rgba(255,255,255,.94); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.zoomctl button.txt { font-size: 17px; }
+.zoomctl button, .zoomctl button[aria-pressed="true"] { color: var(--fg); }
+.zoomctl button[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+.zoomnivel { font-size: 13px; font-weight: 600; text-align: center; background: rgba(255,255,255,.9); border-radius: 8px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+#queim path { fill: var(--red); stroke: none; }
+.norte { position: absolute; right: 12px; top: 12px; font-weight: 700; font-size: 18px; text-align: center; line-height: 1; background: rgba(255,255,255,.9); border-radius: 12px; padding: 8px 9px 6px; }
+.norte b { display: block; width: 0; height: 0; margin: 0 auto 2px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 22px solid #000; }
+.escala { position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,.9); border-radius: 10px; padding: 7px 10px 5px; font-size: 14px; font-weight: 600; }
+.escala span { display: block; height: 7px; background: #000; margin-bottom: 4px; border-radius: 2px; }
+.leg { width: 236px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.35; }
+.leg h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+.leg .it { display: flex; gap: 10px; align-items: center; font-weight: 600; background: var(--soft); border-radius: 14px; padding: 10px 12px; }
+.leg i { width: 30px; height: 18px; flex: none; background: var(--red); border-radius: 5px; }
+.leg .modo { color: #4a4843; font-size: 16px; }
+.leg .nota { margin-top: auto; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.rodFim, .chipG, .trilhoG, .anoMovel, .subEvol, .ctlMapa, .rodMovel, .ajuda, .topoMapa, .mapaTog, .mapaRes, .surpBtn, .miniGraf, .gVista { display: none; }
+/* mapa expandido (TV): ocupa o cartão inteiro, sem a coluna da legenda */
+.mapaExp { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-size: 16px; padding: 10px 16px; background: rgba(255,255,255,.94); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.mapaExp[aria-pressed="true"] { background: var(--fg); color: #fff; }
+.legMini { display: none; position: absolute; right: 12px; bottom: 64px; z-index: 2; align-items: center; gap: 10px; font-size: 16px; font-weight: 600;
+  background: rgba(255,255,255,.94); border-radius: 12px; padding: 8px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.legMini i { width: 26px; height: 16px; background: var(--red); border-radius: 4px; }
+html:not(.movel) .dir.expandido { grid-template-columns: 1fr; }
+html:not(.movel) .dir.expandido .leg { display: none; }
+html:not(.movel) .dir.expandido .mapa { width: 100%; aspect-ratio: auto; justify-self: stretch; }
+html:not(.movel) .dir.expandido .legMini { display: flex; }
+html.movel .mapaExp { display: none; }
+.creditos { font-size: 12px; color: var(--muted); line-height: 1.4; border-top: 1px solid var(--line); padding-top: 10px; }
+[hidden] { display: none !important; }
+
+/* ---------- home ---------- */
+.home { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; background: var(--page); transform-origin: center;
+  display: grid; grid-template-columns: 1fr 600px; }
+.hEsq { padding: 72px 90px 40px 110px; display: flex; flex-direction: column; min-width: 0; }
+.hMarca { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.hMarca::before { content: ""; width: 56px; height: 6px; background: var(--red); }
+.hTit { margin: 30px 0 22px; font-size: 108px; font-weight: 900; line-height: .95; letter-spacing: -.025em; text-wrap: balance; }
+.hSub { margin: 0; font-size: 28px; line-height: 1.4; color: var(--muted); max-width: 920px; }
+.hCards { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 36px; margin-top: 52px; }
+.card { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 430px; padding: 36px 40px 34px;
+  border-radius: 30px; border: 3px solid var(--line); background: #fff; color: var(--fg); text-decoration: none; font: inherit; white-space: normal; }
+.card .ico { width: 76px; height: 76px; }
+.card.on { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 14px 34px rgba(227,0,27,.28); transition: transform .15s, box-shadow .15s; }
+.card.on:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(227,0,27,.34); }
+.card.on:focus-visible { outline: 4px solid var(--fg); outline-offset: 4px; }
+.card.off, .card.off:disabled { background: var(--card); color: #8a8a8a; border-style: dashed; border-color: #cfcbc3; opacity: 1; cursor: default; }
+.cTit { margin-top: 20px; font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -.01em; }
+.cTxt { margin-top: 12px; font-size: 25px; line-height: 1.35; font-weight: 500; }
+.cNum { margin-top: auto; padding-top: 22px; font-size: 22px; font-weight: 600; }
+.cNum b { display: block; font-size: 52px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.cIr { margin-top: 18px; font-size: 24px; font-weight: 800; }
+.card.off .cIr { margin-top: auto; }
+.badge { position: absolute; top: 34px; right: 34px; background: var(--fg); color: #fff; font-size: 17px; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; padding: 8px 16px; border-radius: 999px; }
+.hRodape { margin-top: auto; padding-top: 20px; font-size: 16px; color: var(--muted); }
+.hQr { background: var(--card); border-radius: 32px 0 0 32px; box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 70px; }
+.qrCaixa { width: 440px; background: #fff; padding: 26px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.qrCaixa svg { display: block; width: 100%; height: auto; }
+.qrIco { margin-top: 44px; font-size: 20px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.qrTit { margin-top: 10px; font-size: 50px; font-weight: 900; line-height: 1.05; }
+.hQr p { margin: 16px 0 0; font-size: 24px; line-height: 1.4; color: var(--muted); max-width: 460px; }
+.qrUrl { margin-top: 22px; font-size: 15px; color: var(--muted); word-break: break-all; }
+
+/* ---------- celular (tela estreita ou em pé) ---------- */
+html.movel, html.movel body { height: auto; overflow: auto; background: var(--page); }
+html.movel .home { position: static; width: auto; height: auto; transform: none !important; display: block; }
+html.movel .hEsq { padding: 32px max(20px, env(safe-area-inset-right, 0px)) 28px max(20px, env(safe-area-inset-left, 0px)); }
+html.movel .hMarca { font-size: 14px; gap: 10px; } html.movel .hMarca::before { width: 32px; height: 4px; }
+html.movel .hTit { font-size: 46px; margin: 18px 0 14px; }
+html.movel .hSub { font-size: 18px; }
+html.movel .hCards { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
+html.movel .card { min-height: 0; padding: 24px 24px 22px; border-radius: 20px; }
+html.movel .card .ico { width: 56px; height: 56px; }
+html.movel .cTit { margin-top: 14px; font-size: 34px; }
+html.movel #palco.foco #foco { font-size: 14px; }
+html.movel .cTxt { font-size: 17px; }
+html.movel .cNum { font-size: 16px; padding-top: 14px; } html.movel .cNum b { font-size: 34px; }
+html.movel .cIr { font-size: 18px; margin-top: 12px; }
+html.movel .card.off .cIr { margin-top: 12px; }
+html.movel .hTit { font-size: 52px; }
+html.movel .hCards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+html.movel .card { padding: 16px 16px 14px; border-radius: 18px; }
+html.movel .card .ico { width: 36px; height: 36px; }
+html.movel .cTit { margin-top: 10px; font-size: 17px; }
+html.movel .cTxt { display: none; }
+html.movel .cNum { font-size: 12px; padding-top: 8px; } html.movel .cNum b { font-size: 22px; }
+html.movel .cIr, html.movel .card.off .cIr { font-size: 13px; margin-top: 8px; }
+html.movel .badge { top: 12px; right: 12px; font-size: 10px; padding: 4px 8px; }
+html.movel .hRodape { margin-top: 28px; font-size: 12px; }
+html.movel .hQr { display: none; }
+
+html.movel #palco { position: static; width: auto; height: auto; transform: none !important; display: flex; flex-direction: column; gap: 12px;
+  padding: 12px max(12px, env(safe-area-inset-right, 0px)) 24px max(12px, env(safe-area-inset-left, 0px)); }
+html.movel .topo { order: 1; padding: 10px 10px 4px; border-radius: 22px; gap: 6px; }
+html.movel .linha1 { flex-wrap: wrap; gap: 8px; }
+html.movel #modos, html.movel #anos { flex-wrap: wrap; border-radius: 20px; }
+html.movel .tit { display: none; }
+html.movel button { font-size: 14px; padding: 7px 11px; }
+html.movel #inicio { width: 36px; height: 36px; font-size: 18px; padding: 0; }
+html.movel #ant, html.movel #prox { width: 36px; padding: 7px 0; }
+html.movel .nav { margin-left: 0; width: 100%; }
+html.movel #metBtn { margin-right: auto; }
+html.movel .ticks { font-size: 11px; height: 18px; }
+html.movel .trilho.off { display: none; }
+html.movel .esq { display: contents; }
+html.movel .cabeca { order: 2; gap: 12px; }
+html.movel .tituloRow { flex-wrap: wrap; padding: 6px 4px 0; gap: 10px; }
+html.movel .sobre { font-size: 13px; }
+html.movel h1 { font-size: 27px; line-height: 1.08; }
+html.movel .chip { padding: 8px 14px 9px; border-radius: 18px; }
+html.movel .chipLbl { font-size: 10px; }
+html.movel .dia, html.movel .dia.longo { font-size: 30px; }
+html.movel .ano { font-size: 17px; }
+html.movel .tiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+html.movel .tile { padding: 14px 14px 12px; border-radius: 20px; min-height: 0; }
+html.movel .tile.destaque { grid-column: 1 / -1; }
+html.movel .tcab { font-size: 14px; gap: 8px; }
+html.movel .tico { width: 30px; height: 30px; } html.movel .tico svg { width: 18px; height: 18px; }
+html.movel .tlbl { font-size: 11px; }
+html.movel .ha { font-size: 44px; padding-top: 12px; }
+html.movel .ha small, html.movel .eq b small { font-size: 15px; }
+html.movel .rot, html.movel .lado { font-size: 14px; }
+html.movel .eq .ico { width: 34px; height: 34px; right: 10px; top: 10px; }
+html.movel .eq .tcab { padding-right: 34px; }
+html.movel .eq b { font-size: 34px; padding-top: 12px; }
+html.movel .tnota { font-size: 11px; }
+html.movel .equiv.off .tile { display: none; }
+html.movel .dir { order: 3; display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 22px; }
+html.movel .mapa { width: 100%; max-width: 100%; height: auto; border-radius: 14px; touch-action: pan-y; }
+html.movel .mapa.preso { touch-action: none; }
+html.movel .leg { order: 2; width: auto; font-size: 14px; gap: 8px; }
+html.movel .leg h2 { font-size: 18px; }
+html.movel .leg .it { padding: 8px 10px; }
+html.movel .leg i { width: 26px; height: 16px; }
+html.movel .leg .modo { font-size: 13px; }
+html.movel .leg .nota { font-size: 12px; margin-top: 0; }
+html.movel .creditos { font-size: 11px; }
+html.movel .zoomctl { left: 8px; top: 8px; }
+html.movel .zoomctl button { width: 38px; height: 38px; font-size: 21px; border-radius: 12px; } html.movel .zoomctl button.txt { font-size: 14px; }
+html.movel .norte { font-size: 13px; padding: 6px 7px 4px; } html.movel .norte b { border-width: 0 6px 16px; }
+html.movel .escala { font-size: 11px; left: 8px; bottom: 8px; }
+html.movel .graf { order: 4; flex: none; padding: 16px 14px 14px; border-radius: 22px; }
+html.movel .graf h2 { font-size: 18px; flex: 1 1 0; min-width: 0; }
+html.movel .chipG { display: block; flex: none; cursor: pointer; padding: 6px 12px 7px; border-radius: 14px; background: var(--soft); box-shadow: none; }   /* recorte também no gráfico */
+html.movel .graf svg { cursor: default; }
+html.movel .gcab { flex-wrap: wrap; gap: 8px; }
+html.movel #foco { display: none; }
+html.movel .graf .exp { font-size: 13px; }
+html.movel .graf svg { width: 100%; height: auto; aspect-ratio: 25 / 18; flex: none; touch-action: pan-y; }
+html.movel #home, html.movel #palco { max-width: 600px; margin-left: auto; margin-right: auto; }
+html.movel #dica { position: static; width: auto; margin-top: 14px; padding: 12px 14px; transition: none; box-shadow: none; }
+html.movel #dica .dt { font-size: 12px; } html.movel #dica .per { font-size: 19px; }
+html.movel #dica .val { font-size: 36px; } html.movel #dica .sub, html.movel #dica .extra { font-size: 14px; }
+html.movel #dica .eqs { grid-template-columns: 38px auto 1fr; column-gap: 10px; }
+html.movel #dica .eqs .ico { width: 38px; height: 38px; }
+html.movel #dica .eqs b { font-size: 32px; } html.movel #dica .eqs span { font-size: 15px; }
+html.movel #dica .eqtit2 { font-size: 13px; }
+/* ordem no celular: título → filtros → mapa (+ controles) → área queimada → gráfico → metodologia */
+html.movel .cabeca { display: contents; }
+html.movel .tituloRow { order: 1; flex-wrap: nowrap; align-items: flex-end; }
+html.movel .tituloRow > div:first-child { min-width: 0; }
+html.movel #inicio { display: none; }                                   /* volta ao início pelo botão no fim da página */
+html.movel .chip { flex: none; }
+html.movel .dia, html.movel .dia.longo { font-size: 26px; }
+html.movel .ano { font-size: 15px; }
+html.movel .topo { order: 2; padding: 10px; gap: 0; }
+html.movel .linha1 { display: block; }
+html.movel #anos { display: none; }
+html.movel #modos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; border-radius: 18px; }
+html.movel #modos button { white-space: normal; line-height: 1.15; padding: 8px 6px; border-radius: 14px; font-size: 13.5px; min-height: 50px; }
+/* filtros de ano e de data (a data da foto do mapa = o Recorte) */
+/* mapa: Visão consolidada | Evolução; dentro de Evolução, acumuladas ou não acumuladas */
+html.movel #modos { display: none !important; }                   /* celular: só a evolução, sem botões de visão */
+html.movel #modos button { min-height: 44px; }
+html.movel .subEvol { order: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; font-weight: 700; cursor: pointer; }   /* entre a legenda e a linha do tempo */
+html.movel .subEvol input { width: 20px; height: 20px; margin: 0; accent-color: var(--fg); cursor: pointer; }
+html.movel .subEvol span { font-size: 12px; font-weight: 500; color: var(--muted); }
+html.movel .dir.recolhido .subEvol { display: none; }
+html.movel .leg > .subEvol { order: 0; margin: 2px 0 4px; }
+html.movel .subEvol[hidden] { display: none !important; }
+html.movel .anoMovel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; row-gap: 3px; margin-top: 8px; }
+html.movel .anoMovel .tit { display: block; width: auto; margin: 0 0 0 12px; font-size: 10.5px; }
+html.movel .anoMovel label[for="anoSel"] { grid-column: 1; grid-row: 1; } html.movel #anoSel { grid-column: 1; grid-row: 2; }
+html.movel .anoMovel label[for="dataSel"] { grid-column: 2; grid-row: 1; } html.movel #dataSel { grid-column: 2; grid-row: 2; }
+html.movel #dataSel:disabled { opacity: .55; }
+html.movel .anoMovel select { font-size: 15px !important; padding: 10px 30px 10px 13px !important; background-position: right 12px center !important; }
+html.movel #anoSel, html.movel #dataSel { width: 100%; min-width: 0; font: inherit; font-size: 16px; font-weight: 600; color: var(--fg); padding: 10px 36px 10px 14px; border: 0; border-radius: 999px;
+  appearance: none; -webkit-appearance: none; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23161616' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px; }
+html.movel #anoMais, html.movel #anoMenos { display: none; }
+html.movel .tituloRow { position: relative; }
+html.movel .tituloRow > .ajuda { width: 32px; height: 32px; font-size: 15px; margin-bottom: 2px; }
+html.movel .anoDica { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 6; padding: 12px 14px; border-radius: 14px;
+  background: var(--fg); color: #fff; font-size: 13px; line-height: 1.45; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+html.movel .anoDica p { margin: 0; } html.movel .anoDica p + p { margin-top: 6px; }
+html.movel .tituloRow.aberto .anoDica { display: block; }
+html.movel .aberto > .ajuda { background: var(--fg); color: #fff; border-color: var(--fg); }
+/* toque no Recorte leva ao filtro, que pisca */
+html.movel .topoMapa .chip { cursor: pointer; }
+html.movel .topo.pisca { animation: pisca 1.4s ease-out; }
+/* mini gráfico da área queimada, flutuando na base direita do mapa */
+html.movel .miniGraf { display: block; position: absolute; right: 8px; bottom: 72px; z-index: 2; width: 150px; padding: 6px 8px 5px; border-radius: 12px;
+  background: rgba(255,255,255,.94); box-shadow: 0 2px 8px rgba(0,0,0,.18); pointer-events: none; }
+html.movel .miniGraf .mgTit { font-size: 9.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+html.movel .miniGraf .mgVal { white-space: nowrap; font-size: 16px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+html.movel .miniGraf .mgVal small { font-size: 11px; color: var(--muted); font-weight: 600; margin-left: 3px; }
+html.movel .miniGraf svg { position: static; display: block; width: 100%; height: 38px; margin-top: 3px; overflow: visible; }
+/* histórico: ano a ano ou acumulado mês a mês */
+html.movel .gVista { display: flex; gap: 2px; width: 100%; margin-top: 4px; background: var(--soft); border-radius: 999px; padding: 3px; }
+html.movel .gVista button { flex: 1; background: transparent; padding: 8px 10px; font-size: 13.5px; }
+html.movel .gVista button[aria-pressed="true"] { background: var(--fg); color: #fff; }
+/* cartão do mapa recolhível */
+html.movel .mapaTog { display: block; position: absolute; right: 12px; top: 10px; z-index: 3; font-size: 13px; padding: 8px 12px; }
+html.movel .leg h2 { padding-right: 120px; min-height: 34px; display: flex; align-items: center; gap: 8px; }
+html.movel .leg .nota .creditos { margin-top: 8px; padding-top: 8px; border-top-color: rgba(255,255,255,.25); color: rgba(255,255,255,.78); font-size: 11.5px; }
+html.movel .dir.recolhido .mapa, html.movel .dir.recolhido .ctlMapa, html.movel .dir.recolhido .leg > :not(h2) { display: none; }
+html.movel .dir.recolhido .mapaRes { display: inline; margin-left: 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+/* estádio, bosque e aeroporto só no "Quanto isto representa?" */
+html.movel .surpBtn { display: block; align-self: flex-start; margin-top: 14px; padding: 11px 18px; font-size: 15px; background: var(--fg); color: #fff; }
+.surp { position: fixed; inset: 0; z-index: 30; background: rgba(20,20,20,.6); display: flex; align-items: center; justify-content: center; padding: 16px; overflow: auto; }
+.surpCaixa { position: relative; width: 100%; max-width: 440px; max-height: 100%; overflow: auto; background: #fff; border-radius: 24px; padding: 24px 20px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.surpFecha { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; padding: 0; font-size: 16px; }
+.surpTag { display: inline-block; background: var(--red); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+.surpRec { margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: var(--hl); color: var(--red); font-size: 15px; font-weight: 800; line-height: 1.3; }
+.surpRec[hidden] { display: none; }
+.surpLead { margin: 14px 0 0; font-size: 17px; line-height: 1.4; }
+.surpHa { font-size: 52px; font-weight: 700; line-height: 1.05; color: var(--red); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.surpHa small { display: block; font-size: 19px; color: var(--muted); font-weight: 600; margin: 2px 0 0; letter-spacing: 0; line-height: 1.2; }
+.surpTxt { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.45; color: #3a3833; }
+.surpEqs { margin-top: 14px; display: grid; gap: 8px; }
+.surpEq { display: grid; grid-template-columns: 44px auto 1fr; align-items: center; column-gap: 12px; background: var(--soft); border-radius: 16px; padding: 10px 14px; }
+.surpOu { text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: -2px 0; }
+.surpEq .ico { width: 44px; height: 44px; }
+.surpEq b { font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.surpEq span { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.surpFim { margin-top: 16px; padding: 16px; border-radius: 18px; background: var(--hl); }
+.surpFim h3 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800; }
+.surpFim p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #3a3833; }
+.surpOk { width: 100%; margin-top: 14px; padding: 13px; font-size: 15px; background: var(--fg); color: #fff; }
+@keyframes pisca { 0%, 60% { box-shadow: 0 0 0 3px var(--red), var(--sh); } 100% { box-shadow: var(--sh); } }
+html.movel .tiles { order: 4; grid-template-columns: minmax(0, 1fr); }
+html.movel .tile.destaque .equiv { display: none; }                    /* estádio, bosque e aeroporto só no "Quanto isto representa?" */
+html.movel .tile.destaque .equiv.off { display: none; }
+html.movel .tile.destaque .equiv .tile { background: rgba(255,255,255,.72); box-shadow: none; border-radius: 16px; padding: 12px; }
+html.movel .dir { order: 3; }
+/* no cartão do mapa: título, legenda e fonte em cima; linha do tempo embaixo */
+html.movel .leg { order: 0; }
+html.movel .ctlMapa { order: 1; display: flex; flex-direction: column; gap: 4px; }   /* linha do tempo entre a legenda e o mapa */
+html.movel .mapa { order: 2; }
+html.movel .ctlMapa:has(.trilho.off) { display: none; }
+html.movel .ctlMapa .trilho { padding: 0 2px; }
+html.movel .trilhoG { display: block; margin-top: 12px; padding: 0 2px; }   /* segunda linha do tempo, abaixo do gráfico */
+html.movel .trilhoG.off { display: none; }
+/* ◀ Reproduzir ▶ flutuando na base do mapa */
+html.movel .mapa .nav { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 3; display: flex; gap: 6px; width: auto; margin: 0;
+  padding: 5px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 2px 10px rgba(0,0,0,.22); }
+html.movel .mapa #play { padding: 10px 18px; font-size: 15px; min-width: 128px; }
+html.movel .mapa #ant, html.movel .mapa #prox { width: 42px; height: 42px; padding: 0; background: var(--soft); }
+html.movel .escala { bottom: 72px; }
+/* recorte no topo do mapa, ao lado da bússola */
+html.movel .topoMapa { position: absolute; right: 8px; top: 8px; z-index: 2; display: flex; align-items: flex-start; gap: 6px; }
+html.movel .topoMapa .norte { position: static; }
+html.movel .topoMapa .chip { padding: 6px 12px 7px; border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+html.movel .topoMapa .chipLbl { font-size: 9.5px; }
+html.movel .topoMapa .data { gap: 6px; margin-top: 1px; }
+html.movel .topoMapa .dia, html.movel .topoMapa .dia.longo { font-size: 21px; }
+html.movel .topoMapa .ano { font-size: 13px; }
+html.movel .graf { order: 5; }
+html.movel .rodMovel { order: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }   /* voltar e metodologia no topo */
+html.movel .rodMovel #reiniciar, html.movel .rodMovel #voltarIni, html.movel .rodFim #metBtn { width: 100%; padding: 11px 8px; font-size: 14px; background: var(--card); box-shadow: var(--sh); border-radius: 18px; }
+html.movel .rodMovel #reiniciar { background: var(--red); color: #fff; }
+html.movel .rodFim { order: 99; display: block; }
+html.movel .dir > .tile.destaque { order: 3; background: transparent; box-shadow: none; border-radius: 0; border-top: 1px solid #d9d6cf; margin: 2px 4px 0; padding: 16px 4px 6px; }   /* área queimada abaixo do mapa, separada por uma linha */
+html.movel .tiles:not(:has(.tile.destaque)) { display: none; }
+html.movel .dir > .tile.destaque .tcab { color: var(--red); font-weight: 800; }   /* área queimada em vermelho */
+html.movel .dir > .tile.destaque .tico { background: var(--hl); }
+html.movel .dir > .tile.destaque .ha { color: var(--red); }
+html.movel .haPct { display: table; margin: 8px 0 0; padding: 5px 10px; border-radius: 999px; background: var(--hl); color: var(--red); font-size: 15px; font-weight: 800; letter-spacing: 0; line-height: 1.1; }   /* % do ano ao lado do número */
+html.movel .dir > .tile.destaque .surpBtn { background: var(--red); color: #fff; }
+.surpLink { display: block; margin-top: 12px; padding: 11px 14px; border-radius: 999px; background: #fff; color: var(--fg); font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.surpFonte { margin-top: 8px !important; font-size: 12px !important; color: var(--muted) !important; }   /* Metodologia por último */
+/* textos de apoio em "?" */
+html.movel .ajuda { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 14px; font-weight: 700;
+  background: var(--card); color: var(--muted); border: 1.5px solid var(--line); flex: none; }
+html.movel .aberto > .ajuda, html.movel .aberto .it .ajuda { background: var(--fg); color: #fff; border-color: var(--fg); }
+html.movel .tile.eq { padding-bottom: 14px; }
+html.movel .tile.eq .ajuda { position: absolute; right: 10px; bottom: 10px; }
+html.movel .tile.eq .tnota { display: none; position: absolute; left: 6px; right: 6px; bottom: 44px; z-index: 4; margin: 0; padding: 10px 12px; border-radius: 12px;
+  background: var(--fg); color: #fff; font-size: 12px; line-height: 1.4; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+html.movel .tile.eq.aberto .tnota { display: block; }
+html.movel .leg .it .ajuda { margin-left: auto; }
+html.movel .leg .nota { display: none; padding: 10px 12px; border-radius: 12px; background: var(--fg); color: #fff; font-size: 12.5px; line-height: 1.45; }
+html.movel .leg.aberto .nota { display: block; }
+html.movel .leg { position: relative; }
+html.movel .leg .nota { position: absolute; left: 0; right: 0; top: 42px; z-index: 6; padding: 12px 14px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.2); }   /* tooltip do Mapa flutuando abaixo do título */
+html.movel #ajudaFiltro, html.movel .aberto > #ajudaFiltro { font-family: inherit; font-size: 24px; font-weight: 400; line-height: 1; background: transparent; border-color: transparent; box-shadow: none; color: var(--fg); }   /* mesmo ⓘ do botão Metodologia */
+html.movel .aberto > #ajudaFiltro { color: var(--muted); }
+html.movel .met { position: fixed; align-items: flex-start; padding: 12px; overflow: auto; }
+html.movel .metcaixa { width: 100%; max-height: none; padding: 22px 18px 24px; border-radius: 14px; }
+html.movel .metfecha { right: 12px; top: 12px; font-size: 14px; }
+html.movel .metcaixa h2 { font-size: 28px; margin-bottom: 16px; }
+html.movel .metcols, html.movel .metsat { display: block; }
+html.movel .metref { margin-top: 18px; padding: 18px; }
+html.movel .metpassos h3 { font-size: 18px; gap: 8px; } html.movel .metpassos h3 span { width: 28px; height: 28px; font-size: 15px; }
+html.movel .metpassos p, html.movel .satinfo p { font-size: 15px; padding-left: 0; }
+html.movel .metpassos .metlim { font-size: 14px; }
+html.movel .metref h3, html.movel .satinfo h3 { font-size: 21px; }
+html.movel .refnome { font-size: 17px; } html.movel .refnome .ico { width: 40px; height: 40px; }
+html.movel .refval { font-size: 34px; } html.movel .refval small { font-size: 16px; }
+html.movel .ref p, html.movel .metcomo, html.movel .metha { font-size: 14px; }
+html.movel .satsvg { width: 100%; margin-bottom: 14px; }
+html.movel .satfatos { grid-template-columns: 1fr; }
+html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size: 12px; }
+</style>
+</head>
+<body>
+<!-- ---------- home ---------- -->
+<div id="home" class="home">
+  <div class="hEsq">
+    <div class="hMarca">Clima tá Tenso</div>
+    <h1 class="hTit">Marília (SP) vista do espaço</h1>
+    <p class="hSub">Painéis interativos com imagens do satélite Copernicus Sentinel-2. Escolha um tema.</p>
+    <div class="hCards">
+      <a class="card on" href="#queimadas" id="hQueim">
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 4c2 10-6 14-6 22 0 4 2 6 4 7-1-5 3-9 6-12 1 6 9 10 9 20 0 10-8 17-17 17S12 51 12 41c0-9 6-14 9-19 0 5 1 8 4 9-2-11 4-21 8-27Z" fill="#fff"/><path d="M32 58c-5 0-9-4-9-9 0-6 5-9 7-14 1 4 4 6 6 8 2-2 3-4 3-6 3 3 3 7 3 12 0 5-4 9-10 9Z" fill="#ffd2d2"/></svg>
+        <div class="cTit">Queimadas</div>
+        <div class="cTxt">Onde e quando o fogo passou pelo município, imagem a imagem, de 2020 a 2025.</div>
+        <div class="cNum"><b id="hHa"></b><span id="hHaTxt">queimados em 2025</span></div>
+        <div class="cIr">Abrir painel →</div>
+      </a>
+      <button class="card off" disabled aria-describedby="emBreve">
+        <span class="badge" id="emBreve">Em breve</span>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 58V42c0-3 2-5 4-5h16c2 0 4 2 4 5v16Z" fill="#a8a8a8"/><ellipse cx="32" cy="38" rx="12" ry="4" fill="#c9c9c9"/><ellipse cx="32" cy="38" rx="6" ry="2" fill="#a8a8a8"/><path d="M6 58h52" stroke="#a8a8a8" stroke-width="4" stroke-linecap="round"/><path d="M40 30 54 8" stroke="#a8a8a8" stroke-width="4" stroke-linecap="round"/><path d="M48 8c4-4 10-2 10 2l-6 6-8-4Z" fill="#a8a8a8"/></svg>
+        <span class="cTit">Desmatamento</span>
+        <span class="cTxt">Perda de vegetação nativa no município ao longo dos anos.</span>
+        <span class="cIr">Ainda não disponível</span>
+      </button>
+    </div>
+    <div class="hRodape">Contém dados Copernicus Sentinel-2 modificados (ESA/UE) · Focos de calor: INPE/BDQueimadas · Limites: IBGE</div>
+  </div>
+  <aside class="hQr" aria-label="Abrir no celular">
+    <div class="qrCaixa" id="qr"></div>
+    <div class="qrIco">Versão para celular</div>
+    <div class="qrTit">Explore no seu celular</div>
+    <p>Aponte a câmera do celular para o código e abra o painel de queimadas.</p>
+    <div class="qrUrl" id="qrUrl"></div>
+  </aside>
+</div>
+
+<div id="palco" hidden>
+  <header class="topo">
+    <div class="linha1">
+      <button id="inicio" aria-label="Início" title="Voltar à tela inicial (H)">⌂</button>
+      <div class="grupo" id="modos" role="group" aria-label="Modo do mapa"><span class="tit">Mapa</span></div>
+      <div class="grupo" id="anos" role="group" aria-label="Ano"><span class="tit">Ano</span></div>
+      <div class="grupo nav">
+        <button id="metBtn" aria-haspopup="dialog" title="Como os dados foram obtidos (M)">ⓘ Metodologia</button>
+        <button id="ant" aria-label="Anterior">◀</button>
+        <button id="play" aria-pressed="false">▶ Reproduzir</button>
+        <button id="prox" aria-label="Próxima">▶</button>
+      </div>
+    </div>
+    <label class="subEvol" id="subEvol"><input type="checkbox" id="acumChk"> Acumulado <span>somar as queimadas ao longo do tempo</span></label>
+    <div class="anoMovel">
+      <label for="anoSel" class="tit">Ano</label>
+      <select id="anoSel"></select>
+      <button id="anoMais" aria-label="Ano seguinte">▲</button>
+      <button id="anoMenos" aria-label="Ano anterior">▼</button>
+      <label for="dataSel" class="tit">Data da imagem</label>
+      <select id="dataSel"></select>
+      <button class="ajuda" id="ajudaFiltro" aria-label="Como usar os filtros" aria-expanded="false">ⓘ</button>
+      <div class="anoDica" id="anoDica"><p>Escolha o ano e a data da imagem de satélite nas listas: essa data é a que aparece no Recorte, no canto do mapa.</p><p>Em “Todo o período” (2020 a 2025) o mapa anda mês a mês. Tocar no Recorte traz você de volta aqui. Marque “Acumulado”, no card do mapa, para somar as queimadas ao longo do tempo; desmarcado, o mapa mostra só as de cada data. Para andar no tempo, use também a linha do tempo acima do mapa ou ◀ Reproduzir ▶ no próprio mapa.</p></div>
+    </div>
+    <div class="trilho" id="trilho">
+      <input type="range" id="slider" min="0" max="365" value="0" aria-label="Data da imagem">
+      <div class="ticks" id="ticks"></div>
+    </div>
+  </header>
+
+  <section class="esq">
+    <div class="cabeca">
+      <div class="tituloRow">
+        <div><div class="sobre">Queimadas vistas do espaço</div><h1>Marília (SP)</h1></div>
+        <div class="chip"><div class="chipLbl">Recorte</div><div class="data"><div class="dia" id="dia"></div><div class="ano" id="ano"></div></div></div>
+      </div>
+      <div class="tiles">
+        <div class="tile destaque nums">
+          <div class="tcab"><span class="tico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 4c2 10-6 14-6 22 0 4 2 6 4 7-1-5 3-9 6-12 1 6 9 10 9 20 0 10-8 17-17 17S12 51 12 41c0-9 6-14 9-19 0 5 1 8 4 9-2-11 4-21 8-27Z" fill="#e3001b"/></svg></span>Área queimada</div>
+          <div class="ha" id="ha"></div>
+          <div class="rot" id="rot"></div>
+          <div class="lado" id="lado"></div>
+          <button class="surpBtn" id="surpBtn" aria-haspopup="dialog">Quanto isto representa?</button>
+        </div>
+        <div class="equiv" id="equiv" aria-live="polite">
+          <div class="tile eq"><div class="tcab"><span><span class="tlbl">Equivale a</span>estádios Bento de Abreu</span></div><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="30" ry="22" fill="#5b5b5b"/><ellipse cx="32" cy="32" rx="24" ry="16.5" fill="#bfbfbf"/><rect x="14" y="21" width="36" height="22" rx="2" fill="#2f8f46"/><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="16" y="23" width="32" height="18"/><line x1="32" y1="23" x2="32" y2="41"/><circle cx="32" cy="32" r="4"/><rect x="16" y="28" width="4" height="8"/><rect x="44" y="28" width="4" height="8"/></g></svg><b id="eqEst"></b><button class="ajuda" aria-label="Mais informações" aria-expanded="false">?</button><div class="tnota">2,13 ha cada · estádio inteiro (OpenStreetMap)</div></div>
+          <div class="tile eq"><div class="tcab"><span><span class="tlbl">Equivale a</span>Bosques Municipais de Marília</span></div><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="38" width="4" height="16" fill="#6b4a2b"/><rect x="30" y="34" width="5" height="21" fill="#6b4a2b"/><rect x="47" y="38" width="4" height="16" fill="#6b4a2b"/><circle cx="15" cy="30" r="11" fill="#3f8f4a"/><circle cx="49" cy="30" r="11" fill="#3f8f4a"/><circle cx="32" cy="23" r="15" fill="#2c7a3a"/><circle cx="27" cy="18" r="4" fill="#4fa85c" opacity=".7"/><rect x="4" y="54" width="56" height="4" rx="2" fill="#7da35f"/></svg><b id="eqBos"></b><button class="ajuda" aria-label="Mais informações" aria-expanded="false">?</button><div class="tnota">17,4 ha cada · Bosque Rangel Pietraroia (Prefeitura)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="graf">
+      <div class="gcab"><h2 id="gTit"></h2><div class="chip chipG" id="chipG" role="button" tabindex="0" aria-label="Recorte: mudar no filtro acima"><div class="chipLbl">Recorte</div><div class="data"><div class="dia" id="diaG"></div><div class="ano" id="anoG"></div></div></div><button id="foco" aria-pressed="false" title="Gráfico em tela cheia (G)">⛶ Gráfico em tela cheia</button>
+        <div class="gVista" id="gVista" role="group" aria-label="Como ver o histórico"><button data-v="ano" aria-pressed="true">Ano a ano</button><button data-v="mes" aria-pressed="false">Mês a mês</button></div></div>
+      <div class="exp" id="gExp"></div>
+      <svg id="graf" role="img"></svg>
+      <div class="trilho trilhoG" id="trilhoG"><input type="range" id="sliderG" min="0" max="365" value="0" aria-label="Data da imagem (abaixo do gráfico)"><div class="ticks" id="ticksG"></div></div>
+      <div id="dica" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="dir">
+    <div class="leg">
+      <h2>Mapa<span class="mapaRes" id="mapaRes"></span></h2>
+      <div class="it"><i></i><span id="legTxt">área queimada</span><button class="ajuda" id="ajudaMapa" aria-label="Sobre o mapa e a fonte dos dados" aria-expanded="false">?</button></div>
+      <div class="modo" id="modoTxt"></div>
+      <div class="nota">Área queimada = cicatriz no satélite Sentinel-2 (dNBR) confirmada por foco de calor VIIRS do INPE. Gráficos na mesma escala em todos os anos.</div>
+      <div class="creditos">Contém dados Copernicus Sentinel-2 modificados (ESA/UE) · Focos de calor: INPE/BDQueimadas · Limite: IBGE</div>
+    </div>
+    <div class="mapa" id="box">
+      <div id="zoom">
+        <img id="img" alt="Imagem de satélite do município de Marília" draggable="false">
+        <svg id="svg" aria-hidden="true"><g id="queim"></g><path id="mun" fill="none" stroke="#000" stroke-width="2.2" vector-effect="non-scaling-stroke"/><g id="rotulos"></g></svg>
+      </div>
+      <div class="zoomctl">
+        <button data-zz id="zMais" aria-label="Aproximar o mapa" title="Aproximar (+)">+</button>
+        <button data-zz id="zMenos" aria-label="Afastar o mapa" title="Afastar (−)">−</button>
+        <button data-zz id="zReset" class="txt" aria-label="Ver o município inteiro" title="Município inteiro (0)">⤢</button>
+        <div class="zoomnivel" data-zz id="zNivel">1×</div>
+        <button id="zNomes" class="txt" aria-pressed="true" aria-label="Mostrar ou ocultar nomes" title="Nomes (N)">Aa</button>
+      </div>
+      <div class="norte"><b></b>N</div>
+      <div class="topoMapa" id="topoMapa"></div>
+      <div class="miniGraf" id="miniGraf" aria-hidden="true"><div class="mgTit" id="mgTit"></div><div class="mgVal" id="mgVal"></div><svg id="mgSvg" viewBox="0 0 120 38" preserveAspectRatio="none"></svg></div>
+      <div class="escala"><span></span><em id="escKm" style="font-style:normal">5 km</em></div>
+      <div class="legMini"><i></i><span id="legMini"></span></div>
+      <button id="mExp" class="mapaExp" aria-pressed="false" title="Mapa no cartão inteiro (E)">⛶ Expandir mapa</button>
+    </div>
+    <div class="ctlMapa" id="ctlMapa"></div>
+    <button class="mapaTog" id="mapaTog" aria-expanded="true" aria-controls="box">▲ Recolher mapa</button>
+  </section>
+  <div class="rodMovel" id="rodMovel"><button id="voltarIni">← Voltar</button><button id="reiniciar" title="Volta para a semana com mais queimadas: 3 a 8 de setembro de 2024">↺ Reiniciar</button></div>
+  <div class="rodFim" id="rodFim"></div>
+
+  <!-- ---------- pop-up "Quanto isto representa?" (celular) ---------- -->
+  <div id="surp" class="surp" hidden>
+    <div class="surpCaixa" role="dialog" aria-modal="true" aria-labelledby="surpTag">
+      <button id="surpFecha" class="surpFecha" aria-label="Fechar">✕</button>
+      <div class="surpTag" id="surpTag">Você sabia?</div>
+      <p class="surpRec" id="surpRec" hidden>🔥 Esta foi a semana com mais área queimada em Marília nos últimos 6 anos.</p>
+      <div id="surpCorpo"></div>
+      <div class="surpFim">
+        <h3>Precisamos refletir sobre a cultura do fogo.</h3>
+        <p>Quase todo incêndio no Brasil começa pela mão humana. Para limpar pasto, abrir área ou se livrar de lixo, o fogo parece o caminho mais barato.</p>
+        <p>Com a seca e o calor cada vez mais fortes, ele escapa do controle depressa e atinge vizinhos, a vegetação e o ar de todos. Existem alternativas: prevenção, manejo planejado do fogo e brigadas preparadas.</p>
+        <p><b>Viu fogo? Ligue 193 (Bombeiros).</b></p>
+        <a class="surpLink" href="https://apublica.org/2024/08/desmatamento-e-caro-fogo-e-mais-barato-explica-presidente-do-ibama-sobre-queimadas/" target="_blank" rel="noopener noreferrer">Ler reportagem completa ↗</a>
+      </div>
+      <button id="surpOk" class="surpOk">Entendi</button>
+    </div>
+  </div>
+
+  <!-- ---------- pop-up de metodologia ---------- -->
+  <div id="met" class="met" hidden>
+    <div class="metcaixa" role="dialog" aria-modal="true" aria-labelledby="metTit">
+      <button id="metFecha" class="metfecha" aria-label="Fechar">✕ Fechar</button>
+      <h2 id="metTit">Metodologia</h2>
+      <div class="metcols">
+        <div class="metpassos">
+          <section>
+            <h3><span>1</span>Imagens de satélite</h3>
+            <p>Imagens <b>Sentinel-2 nível L2A</b> (reflectância de superfície, já corrigida dos efeitos da atmosfera), baixadas do catálogo público Earth Search (AWS). Foram usadas as passagens de jan/2020 a dez/2025 sobre o município de Marília, em pixels de 20 m. As imagens do mapa são em cor verdadeira, com o mesmo realce em todas as datas; só entram na linha do tempo as que têm até 5% de nuvem sobre o município.</p>
+          </section>
+          <section>
+            <h3><span>2</span>Detecção da cicatriz de queimada</h3>
+            <p>Para cada pixel calcula-se o índice <b>NBR</b> (infravermelho próximo × infravermelho de ondas curtas), que cai bruscamente quando a vegetação queima. Cada imagem é comparada com o maior NBR do mesmo pixel nos <b>45 dias anteriores</b> (dNBR). O pixel é marcado como queimado quando o dNBR é ≥ 0,27 e o solo fica escuro no infravermelho (B8A &lt; 0,20). Nuvens e sombras (com margem de 100 m), áreas urbanas e água (ESA WorldCover) são excluídas, e manchas menores que <b>1 ha</b> são descartadas.</p>
+          </section>
+          <section>
+            <h3><span>3</span>Confirmação por foco de calor</h3>
+            <p>Só aparece no mapa a cicatriz que tem um <b>foco de calor VIIRS</b> (satélites S-NPP, NOAA-20 e NOAA-21, dados do <b>INPE/BDQueimadas</b>) a até 375 m e entre as datas das imagens de antes e de depois. Cicatrizes sem foco de calor — em geral colheita ou preparo do solo — ficam de fora.</p>
+          </section>
+          <section>
+            <h3><span>4</span>Datas, áreas e somas</h3>
+            <p>Cada área queimada entra na primeira imagem tirada depois do fogo. O acumulado recomeça em 1º de janeiro de cada ano. A área é medida em projeção UTM 22S. Na soma 2020–2025, um lugar que queimou em mais de um ano é contado mais de uma vez. Limites: IBGE; nomes dos distritos: IBGE, com a posição das vilas do OpenStreetMap.</p>
+          </section>
+          <p class="metlim"><b>Limitações:</b> nuvens podem atrasar a detecção; queimadas pequenas (menos de 1 ha), muito rápidas ou sem foco de calor registrado podem não aparecer. Os números são, portanto, uma <b>estimativa conservadora</b>.</p>
+        </div>
+        <aside class="metref">
+          <div class="mettag">Destaque</div>
+          <h3>Tamanhos usados nas comparações</h3>
+          <p class="metcomo">Equivalência = área queimada ÷ área de referência.</p>
+          <div class="ref">
+            <div class="refnome"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="30" ry="22" fill="#5b5b5b"/><ellipse cx="32" cy="32" rx="24" ry="16.5" fill="#bfbfbf"/><rect x="14" y="21" width="36" height="22" rx="2" fill="#2f8f46"/><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="16" y="23" width="32" height="18"/><line x1="32" y1="23" x2="32" y2="41"/><circle cx="32" cy="32" r="4"/><rect x="16" y="28" width="4" height="8"/><rect x="44" y="28" width="4" height="8"/></g></svg><span>Estádio Bento de Abreu <small>(Abreuzão)</small></span></div>
+            <div class="refval">2,13 ha <small>= 21.300 m²</small></div>
+            <p>Área do estádio inteiro — gramado, pista, arquibancadas e lote — medida no contorno do OpenStreetMap. Só o gramado (105 × 68 m) teria 0,71 ha.</p>
+          </div>
+          <div class="ref">
+            <div class="refnome"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="38" width="4" height="16" fill="#6b4a2b"/><rect x="30" y="34" width="5" height="21" fill="#6b4a2b"/><rect x="47" y="38" width="4" height="16" fill="#6b4a2b"/><circle cx="15" cy="30" r="11" fill="#3f8f4a"/><circle cx="49" cy="30" r="11" fill="#3f8f4a"/><circle cx="32" cy="23" r="15" fill="#2c7a3a"/><circle cx="27" cy="18" r="4" fill="#4fa85c" opacity=".7"/><rect x="4" y="54" width="56" height="4" rx="2" fill="#7da35f"/></svg><span>Bosque Municipal Rangel Pietraroia</span></div>
+            <div class="refval">17,4 ha <small>= 173.600 m²</small></div>
+            <p>Área informada pela Prefeitura de Marília. Outras fontes trazem valores diferentes: cerca de 10 ha (comunicado da Prefeitura, 2025), 20,5 ha (estudo científico) e 21,4 ha (OpenStreetMap). Foi usado o valor oficial.</p>
+          </div>
+          <p class="metha">1 hectare = 10.000 m², pouco mais que um campo de futebol oficial.</p>
+        </aside>
+      </div>
+      <section class="metsat">
+        <svg class="satsvg" viewBox="0 0 420 330" role="img" aria-label="Ilustração esquemática do satélite Sentinel-2 em órbita, com a faixa imageada sobre a Terra">
+  <defs>
+    <linearGradient id="gTerra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa86b"/><stop offset="1" stop-color="#3e6e44"/></linearGradient>
+    <linearGradient id="gCorpo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b44a"/><stop offset=".5" stop-color="#f3dc8a"/><stop offset="1" stop-color="#b8902e"/></linearGradient>
+  </defs>
+  <rect width="420" height="330" rx="14" fill="#0f1a2b"/>
+  <g fill="#fff" opacity=".7"><circle cx="30" cy="30" r="1.2"/><circle cx="390" cy="50" r="1"/><circle cx="350" cy="18" r="1.4"/><circle cx="70" cy="90" r="1"/><circle cx="250" cy="22" r="1"/><circle cx="395" cy="140" r="1.2"/></g>
+  <path d="M-20 330 Q210 230 440 330 Z" fill="url(#gTerra)"/>
+  <path d="M-20 330 Q210 230 440 330" fill="none" stroke="#9fd0ff" stroke-width="3" opacity=".6"/>
+  <polygon points="200,150 120,282 300,282" fill="#e3001b" opacity=".28"/>
+  <line x1="120" y1="282" x2="300" y2="282" stroke="#ff8f8f" stroke-width="3"/>
+  <text x="210" y="304" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">faixa de 290 km</text>
+  <!-- painel solar -->
+  <line x1="178" y1="100" x2="150" y2="92" stroke="#bbb" stroke-width="3"/>
+  <g transform="rotate(-14 90 70)">
+    <rect x="12" y="52" width="140" height="44" fill="#1d3b78" stroke="#8fb0ff" stroke-width="1.5"/>
+    <g stroke="#8fb0ff" stroke-width="1" opacity=".7"><line x1="58" y1="52" x2="58" y2="96"/><line x1="105" y1="52" x2="105" y2="96"/><line x1="12" y1="74" x2="152" y2="74"/></g>
+  </g>
+  <!-- corpo -->
+  <polygon points="178,84 228,72 262,86 262,140 212,152 178,138" fill="url(#gCorpo)" stroke="#7a5d14" stroke-width="1.5"/>
+  <polygon points="178,84 228,72 262,86 212,98" fill="#fbe9ad" stroke="#7a5d14" stroke-width="1.2"/>
+  <line x1="212" y1="98" x2="212" y2="152" stroke="#7a5d14" stroke-width="1.2"/>
+  <!-- instrumento MSI -->
+  <rect x="192" y="138" width="22" height="14" fill="#e8e8e8" stroke="#555"/>
+  <circle cx="203" cy="152" r="4" fill="#222"/>
+  <text x="272" y="118" fill="#fff" font-size="14" font-weight="700">câmera MSI</text>
+  <text x="272" y="135" fill="#cfd8e8" font-size="12">13 bandas, 10 a 60 m</text>
+  <line x1="268" y1="122" x2="216" y2="144" stroke="#fff" stroke-width="1" opacity=".7"/>
+  <text x="20" y="128" fill="#cfd8e8" font-size="13">painel solar</text>
+  <text x="330" y="210" fill="#fff" font-size="14" font-weight="700">786 km</text>
+  <line x1="320" y1="160" x2="320" y2="262" stroke="#fff" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>
+  <text x="410" y="322" text-anchor="end" fill="#cfd8e8" font-size="10">ilustração esquemática</text>
+</svg>
+        <div class="satinfo">
+          <div class="mettag escuro">Fonte das imagens</div>
+          <h3>Programa Copernicus · satélites Sentinel-2</h3>
+          <p>O <b>Copernicus</b> é o programa de observação da Terra da <b>União Europeia</b>, operado em parceria com a <b>Agência Espacial Europeia (ESA)</b>. Todos os dados são <b>gratuitos e abertos</b>. A missão <b>Sentinel-2</b> fotografa as superfícies terrestres do planeta inteiro para acompanhar vegetação, agricultura, florestas, água e áreas queimadas.</p>
+          <dl class="satfatos">
+            <div><dt>Satélites</dt><dd>Sentinel-2A (lançado em 2015), 2B (2017) e 2C (2024, substituiu o 2A em jan/2025). Dois operam ao mesmo tempo, em lados opostos da órbita.</dd></div>
+            <div><dt>Órbita</dt><dd>Polar, a 786 km de altitude; passa sobre Marília por volta das 10h30 (hora local).</dd></div>
+            <div><dt>Frequência</dt><dd>Uma nova imagem a cada ~5 dias (com dois satélites). Nuvens podem impedir o uso de algumas.</dd></div>
+            <div><dt>Câmera</dt><dd>MSI (MultiSpectral Instrument): 13 bandas, do visível ao infravermelho de ondas curtas, com pixels de 10, 20 e 60 m e faixa de 290 km.</dd></div>
+            <div><dt>Bandas usadas aqui</dt><dd>B04, B03, B02 (cor verdadeira); B8A e B12 (infravermelho, para o índice NBR); SCL (classificação de nuvens e sombras).</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="dados.js"></script>
+<script src="rotulos.js"></script>
+<script src="hd.js"></script>
+<script src="qrcode.js"></script>
+<script>
+(() => {
+  const D = window.DADOS, MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const ANOS = Object.keys(D.anos).sort(), TODOS = "todos";
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  const fmt = v => Math.round(v).toLocaleString("pt-BR");
+  const doy = d => Math.round((Date.UTC(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10)) - Date.UTC(+d.slice(0,4), 0, 1)) / 864e5);
+  const el = (tag, at = {}, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  const dataBR = d => { const [Y, M, DD] = d.split("-"); return [`${+DD} ${MES[+M-1]}`, Y]; };
+
+  // cada queimada entra na 1ª imagem tirada no dia dela ou depois
+  const POR = {};
+  for (const a of ANOS) {
+    const A = D.anos[a], ds = A.datas.map(x => x.d), novo = Array(ds.length).fill(0);
+    for (const q of A.queimadas) { let i = ds.findIndex(d => d >= q.d); if (i < 0) i = ds.length - 1; q.i = i; novo[i] += q.ha; }
+    let s = 0; POR[a] = { novo, acc: novo.map(v => (s += v)) };
+    // imagem de fundo da visão consolidada: a mais recente sem nuvem
+    const limpas = A.datas.filter(x => x.nuvem < 1); POR[a].fundo = (limpas.length ? limpas : A.datas).slice(-1)[0].d;
+  }
+  // celular: 2020–2025 mês a mês (72 meses), pela data do fogo; fundo = imagem mais limpa do mês
+  const N72 = ANOS.length * 12, NOVO72 = Array(N72).fill(0), FUNDO72 = [];
+  ANOS.forEach((a, j) => { for (const q of D.anos[a].queimadas) { q.k = j * 12 + (+q.d.slice(5, 7) - 1); NOVO72[q.k] += q.ha; } });
+  const ACC72 = (s => NOVO72.map(v => (s += v)))(0);
+  for (let k = 0; k < N72; k++) {
+    const A = D.anos[ANOS[Math.floor(k / 12)]], m = k % 12, no = A.datas.filter(x => +x.d.slice(5, 7) - 1 === m);
+    const f = no.filter(x => x.nuvem < 1).slice(-1)[0] || no.slice(-1)[0] ||
+      A.datas.reduce((b, x) => Math.abs(doy(x.d) - (m * 30.4 + 15)) < Math.abs(doy(b.d) - (m * 30.4 + 15)) ? x : b);
+    FUNDO72.push(f.d);
+  }
+  const HA_ESTADIO = 2.13, HA_BOSQUE = 17.4;      // Abreuzão (OSM, área total) · Bosque Rangel Pietraroia (Prefeitura)
+  const equiv = ha => { $("equiv").classList.toggle("off", ha == null); if (ha == null) { $("eqEst").textContent = $("eqBos").textContent = "–"; return; } $("eqEst").textContent = fmt(ha / HA_ESTADIO); $("eqBos").textContent = fmt(ha / HA_BOSQUE); };
+  const HA_AERO = 57.9;                            // Aeroporto Estadual de Marília (OSM way 956528630, área do sítio)
+  const ICO_AERO = '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M3 57h58" stroke="#5b5b5b" stroke-width="4" stroke-linecap="round"/><rect x="5" y="42" width="32" height="15" rx="2" fill="#bfbfbf"/><rect x="5" y="42" width="32" height="4" rx="1" fill="#8a8a8a"/><g fill="#7fb2e0"><rect x="9" y="49" width="6" height="5" rx="1"/><rect x="18" y="49" width="6" height="5" rx="1"/><rect x="27" y="49" width="6" height="5" rx="1"/></g><rect x="45" y="32" width="7" height="25" fill="#8a8a8a"/><path d="M40 24h17l-2.5 8h-12Z" fill="#5b5b5b"/><rect x="43" y="26.5" width="11" height="3" rx="1" fill="#7fb2e0"/><g transform="rotate(-20 22 16)" fill="#2c6fb7"><rect x="4" y="13" width="36" height="7" rx="3.5"/><path d="M17 14h9l-7-12h-5Z"/><path d="M17 19h9l-7 12h-5Z"/><path d="M4 15h6l-3-8h-4Z"/></g></svg>';
+  const eqN = v => v < 10 ? (Math.round(v * 10) / 10).toLocaleString("pt-BR") : fmt(v);
+  const ICO_EST = '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="30" ry="22" fill="#5b5b5b"/><ellipse cx="32" cy="32" rx="24" ry="16.5" fill="#bfbfbf"/><rect x="14" y="21" width="36" height="22" rx="2" fill="#2f8f46"/><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="16" y="23" width="32" height="18"/><line x1="32" y1="23" x2="32" y2="41"/><circle cx="32" cy="32" r="4"/><rect x="16" y="28" width="4" height="8"/><rect x="44" y="28" width="4" height="8"/></g></svg>', ICO_BOS = '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="38" width="4" height="16" fill="#6b4a2b"/><rect x="30" y="34" width="5" height="21" fill="#6b4a2b"/><rect x="47" y="38" width="4" height="16" fill="#6b4a2b"/><circle cx="15" cy="30" r="11" fill="#3f8f4a"/><circle cx="49" cy="30" r="11" fill="#3f8f4a"/><circle cx="32" cy="23" r="15" fill="#2c7a3a"/><circle cx="27" cy="18" r="4" fill="#4fa85c" opacity=".7"/><rect x="4" y="54" width="56" height="4" rx="2" fill="#7da35f"/></svg>';
+  const eqHTML = ha => `<div class="eqs"><div class="eqtit2">Equivale a</div>${ICO_EST}<b>${eqN(ha / HA_ESTADIO)}</b><span>estádios Bento de Abreu</span>${ICO_BOS}<b>${eqN(ha / HA_BOSQUE)}</b><span>Bosques Municipais de Marília</span></div>`;
+  const SOMA = ANOS.reduce((s, a) => s + D.anos[a].total_ha, 0);
+  const arred = v => { const p = 10 ** Math.floor(Math.log10(v)); return Math.ceil(v / p / 0.5) * 0.5 * p; };
+  const MAXACC = arred(Math.max(...ANOS.map(a => D.anos[a].total_ha)));
+  const MAXCOL = arred(Math.max(...ANOS.flatMap(a => POR[a].novo)));
+
+  // palco 16:9 inteiro na tela
+  // (no celular ou em tela "em pé" vira página rolável, sem escala)
+  const palco = $("palco"), home = $("home");
+  let movel = false;
+  // no celular alguns elementos mudam de lugar (um marcador guarda a posição da TV)
+  const MOV = [];
+  const lugar = (el, dest, antes = null) => { const ph = document.createComment(""); el.before(ph); MOV.push({ el, ph, dest, antes }); };
+  const tTit = document.querySelector(".tituloRow > div");
+  lugar($("ajudaFiltro"), document.querySelector(".tituloRow"));            // "?" dos filtros ao lado do título
+  lugar($("anoDica"), document.querySelector(".tituloRow"));
+  lugar($("ajudaMapa"), document.querySelector(".leg h2"), $("mapaRes"));   // "?" do mapa ao lado de "Mapa",
+  lugar(document.querySelector(".creditos"), document.querySelector(".leg .nota")); // com a fonte dentro
+  lugar($("equiv"), document.querySelector(".tile.destaque"));                // estádio e bosque dentro de "Área queimada"
+  lugar($("metBtn"), $("rodFim"));
+  lugar(document.querySelector(".tile.destaque"), document.querySelector(".dir"));   // área queimada dentro do card do mapa, abaixo dele                                            // Metodologia por último, no fim da página
+  lugar(document.getElementById("dia").closest(".chip"), $("topoMapa"));                     // recorte no topo do mapa,
+  lugar(document.querySelector(".norte"), $("topoMapa"));                    // junto da bússola
+  lugar($("subEvol"), document.querySelector(".leg"), document.querySelector(".leg .it"));   // checkbox "Acumulado" logo abaixo do título Mapa, acima da legenda
+  lugar($("trilho"), $("ctlMapa"));                                           // linha do tempo entre a legenda e o mapa
+  lugar(document.querySelector(".nav"), $("box"));                            // ◀ Reproduzir ▶ flutuando na base do mapa
+  const posMovel = () => { for (const m of MOV) {
+    if (movel) { if (m.el.parentNode !== m.dest) m.dest.insertBefore(m.el, m.antes); }
+    else if (m.el.previousSibling !== m.ph) m.ph.after(m.el);
+  } };
+  const ajusta = () => {
+    // window.FORMATO fixa o formato ("tv" ou "celular") nas versões publicadas; sem ele, decide pela tela
+    movel = window.FORMATO ? window.FORMATO === "celular" : (innerWidth < 900 || innerWidth < innerHeight);
+    document.documentElement.classList.toggle("movel", movel);
+    posMovel();
+    // celular: título da área
+    const so = document.querySelector(".tituloRow .sobre"), h = document.querySelector(".tituloRow h1");
+    so._tv ??= so.textContent; h._tv ??= h.textContent;
+    so.textContent = movel ? "Marília (SP) · vistas do espaço" : so._tv; h.textContent = movel ? "Queimadas" : h._tv;
+    // celular: home com "Clima tá Tenso" como título principal
+    const hm = document.querySelector(".hMarca"), ht = document.querySelector(".hTit"), hs = document.querySelector(".hSub");
+    hm._tv ??= hm.textContent; ht._tv ??= ht.textContent; hs._tv ??= hs.textContent;
+    hm.textContent = movel ? "Marília (SP) · vista do espaço" : hm._tv;
+    ht.textContent = movel ? "Clima tá Tenso" : ht._tv;
+    hs.textContent = movel ? "Imagens de satélite mostram o que acontece com o território de Marília. Escolha abaixo um tema para explorar os mapas, os números e a evolução ao longo dos anos." : hs._tv;
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080), t = movel ? "" : `translate(-50%,-50%) scale(${s})`;
+    palco.style.transform = t; home.style.transform = t;
+  };
+  addEventListener("resize", ajusta); ajusta();
+  // home: QR code e total
+  $("qr").innerHTML = (window.QR || {}).svg || "";
+  $("qrUrl").textContent = ((window.QR || {}).url || "").replace(/^https?:\/\//, "");
+  { const ult = ANOS[ANOS.length - 1]; $("hHa").textContent = `${fmt(D.anos[ult].total_ha)} ha`; $("hHaTxt").textContent = `queimados em ${ult}`; }
+
+  // mapa: contorno, escala e todas as queimadas (um grupo por ano)
+  $("box").style.setProperty("--ar", `${D.largura} / ${D.altura}`);
+  $("svg").setAttribute("viewBox", `0 0 ${D.largura} ${D.altura}`);
+  $("mun").setAttribute("d", D.municipio);
+  // ---------- zoom e nomes ----------
+  const zoom = $("zoom"), box = $("box"), ROT = window.ROTULOS || [];
+  const TAM = { sede: 26, distrito: 19, vizinho: 17 };
+  for (const r of ROT) {
+    const g = el("g", { "data-tipo": r.tipo });
+    const ladoDir = r.xy[0] > D.largura * 0.62, ladoEsq = r.xy[0] < D.largura * 0.18;
+    if (r.tipo !== "vizinho") g.append(el("circle", { cx: r.xy[0], cy: r.xy[1] }));
+    const anc = { "Marília": "end", "Vera Cruz": "start" }[r.nome] ||
+                (r.tipo === "vizinho" ? (ladoDir ? "end" : ladoEsq ? "start" : "middle") : ladoDir ? "end" : "start");   // ajustes para não sobrepor
+    const t = el("text", { x: r.xy[0], y: r.xy[1], class: r.tipo, "text-anchor": anc }, r.tipo === "sede" ? r.nome.toUpperCase() : r.nome);
+    t._dx = r.tipo === "vizinho" ? 0 : anc === "end" ? -1 : 1; t._dy = r.tipo === "vizinho" ? 0 : -0.45;
+    g.append(t); $("rotulos").append(g);
+  }
+  let Z = 1, TX = 0, TY = 0, expandido = false, centrar = false;
+  const KM = [10, 5, 2, 1, 0.5, 0.2];
+  function aplicaZoom() {
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;                                          // mapa escondido (gráfico em tela cheia)
+    // tamanho do mapa sem zoom: igual ao quadro; expandido, cobre o cartão inteiro (sobra é arrastável)
+    const f = expandido && !movel ? Math.max(w / D.largura, h / D.altura) : 0;
+    const cw = f ? D.largura * f : w, ch = f ? D.altura * f : h;
+    zoom.style.width = cw + "px"; zoom.style.height = ch + "px";
+    Z = Math.min(Z, zMax());
+    if (centrar) { TX = (w - cw * Z) / 2; TY = (h - ch * Z) / 2; centrar = false; }
+    const lim = (t, tam, caixa) => tam * Z <= caixa ? (caixa - tam * Z) / 2 : Math.min(0, Math.max(caixa - tam * Z, t));
+    TX = lim(TX, cw, w); TY = lim(TY, ch, h);
+    zoom.style.transform = `translate(${TX}px,${TY}px) scale(${Z})`;
+    box.classList.toggle("preso", podeZoom() && Z > 1);
+    box.classList.toggle("semzoom", !podeZoom());           // no celular: só prende o toque com zoom
+    $("zNivel").textContent = (Math.round(Z * 10) / 10).toLocaleString("pt-BR") + "×";
+    // nomes com tamanho constante na tela
+    const u = D.largura / cw / Z * (movel ? .62 : 1);               // unidades do mapa por pixel de tela (menor no celular)
+    for (const g of $("rotulos").children) {
+      const t = g.querySelector("text"), c = g.querySelector("circle"), f = TAM[g.dataset.tipo] * u;
+      t.setAttribute("font-size", f); t.setAttribute("stroke-width", 4 * u);
+      t.setAttribute("dx", t._dx * 10 * u); t.setAttribute("dy", (t._dy * f + 0.35 * f));
+      if (c) { c.setAttribute("r", (g.dataset.tipo === "sede" ? 6 : 4.5) * u); c.setAttribute("stroke-width", 1.5 * u); }
+    }
+    // barra de escala: escolhe 10/5/2/1 km para ocupar até ~30% da largura
+    const kmTela = cw * Z / (D.largura * D.escala_km_px);          // pixels de tela por km
+    const km = KM.find(k => k * kmTela <= w * 0.3) ?? 0.2;
+    document.querySelector(".escala span").style.width = (km * kmTela) + "px";
+    $("escKm").textContent = (km < 1 ? km * 1000 + " m" : km + " km");
+  }
+  const podeZoom = () => movel || modo === "consol" || expandido;  // TV: consolidada ou mapa expandido; celular: sempre
+  const zMax = () => movel || modo === "consol" ? 8 : 3;           // imagens leves: zoom limitado
+  function expande(on = !expandido) {
+    expandido = on; document.querySelector(".dir").classList.toggle("expandido", on);
+    $("mExp").setAttribute("aria-pressed", on); $("mExp").textContent = on ? "✕ Recolher mapa" : "⛶ Expandir mapa";
+    Z = 1; TX = TY = 0; centrar = true; aplicaZoom();
+  }
+  $("mExp").onclick = () => expande();
+  function zoomEm(nz, cx, cy) {                                     // cx, cy em px do quadro do mapa
+    if (!podeZoom()) return;
+    nz = Math.max(1, Math.min(zMax(), nz));
+    TX = cx - (cx - TX) * nz / Z; TY = cy - (cy - TY) * nz / Z; Z = nz; aplicaZoom();
+  }
+  const escalaBox = () => box.clientWidth / box.getBoundingClientRect().width;   // palco escalado
+  const centro = () => [box.clientWidth / 2, box.clientHeight / 2];
+  $("zMais").onclick = () => zoomEm(Z * 1.6, ...centro());
+  $("zMenos").onclick = () => zoomEm(Z / 1.6, ...centro());
+  $("zReset").onclick = () => { Z = 1; TX = TY = 0; aplicaZoom(); };
+  $("zNomes").onclick = () => { const on = $("rotulos").classList.toggle("off"); $("zNomes").setAttribute("aria-pressed", !on); };
+  box.addEventListener("wheel", e => {
+    if (!podeZoom()) return; e.preventDefault(); const r = box.getBoundingClientRect(), k = escalaBox();
+    zoomEm(Z * Math.exp(-e.deltaY * 0.0022), (e.clientX - r.left) * k, (e.clientY - r.top) * k);
+  }, { passive: false });
+  let arr = null;
+  // pinça com dois dedos (celular): amplia em volta do ponto entre os dedos e acompanha o arraste
+  let pin = null;
+  const toques = e => { const r = box.getBoundingClientRect(), k = escalaBox(), [a, b] = e.touches;
+    return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: ((a.clientX + b.clientX) / 2 - r.left) * k, y: ((a.clientY + b.clientY) / 2 - r.top) * k }; };
+  box.addEventListener("touchstart", e => {
+    if (!podeZoom() || e.touches.length !== 2) return;
+    e.preventDefault(); solta(); const t = toques(e);
+    pin = { d: t.d || 1, z: Z, px: (t.x - TX) / Z, py: (t.y - TY) / Z };
+  }, { passive: false });
+  box.addEventListener("touchmove", e => {
+    if (!pin || e.touches.length !== 2) return;
+    e.preventDefault(); const t = toques(e);
+    Z = Math.max(1, Math.min(zMax(), pin.z * t.d / pin.d)); TX = t.x - pin.px * Z; TY = t.y - pin.py * Z; aplicaZoom();
+  }, { passive: false });
+  const fimPin = e => { if (pin && e.touches.length < 2) pin = null; };
+  box.addEventListener("touchend", fimPin); box.addEventListener("touchcancel", fimPin);
+  box.addEventListener("gesturestart", e => { if (podeZoom()) e.preventDefault(); });   // Safari: não amplia a página
+  zoom.addEventListener("pointerdown", e => { if (!podeZoom() || pin) return; arr = { x: e.clientX, y: e.clientY, tx: TX, ty: TY }; zoom.setPointerCapture(e.pointerId); zoom.classList.add("arrastando"); });
+  zoom.addEventListener("pointermove", e => { if (!arr) return; const k = escalaBox(); TX = arr.tx + (e.clientX - arr.x) * k; TY = arr.ty + (e.clientY - arr.y) * k; aplicaZoom(); });
+  const solta = () => { arr = null; zoom.classList.remove("arrastando"); };
+  zoom.addEventListener("pointerup", solta); zoom.addEventListener("pointercancel", solta);
+  zoom.addEventListener("dblclick", e => { const r = box.getBoundingClientRect(), k = escalaBox(); zoomEm(Z * 2, (e.clientX - r.left) * k, (e.clientY - r.top) * k); });
+  addEventListener("resize", aplicaZoom);
+  requestAnimationFrame(aplicaZoom);
+  const GR = {};
+  for (const a of ANOS) {
+    const g = el("g"); GR[a] = [];
+    for (const q of D.anos[a].queimadas) { const p = el("path", { d: q.p }); p._i = q.i; p._k = q.k; p._mo = q.k % 12; g.append(p); GR[a].push(p); }
+    $("queim").append(g);
+  }
+  MES.forEach((m, k) => { const s = document.createElement("span"); s.textContent = m; s.style.left = ((k + .5) / 12 * 100) + "%"; $("ticks").append(s); });
+
+  // estado
+  const MODOS = [["consol", "Visão consolidada"], ["acum", "Evolução do acúmulo"], ["periodo", "Queimadas por período"]];
+  let modo = "acum", ano = "2024", idx = 0, timer = null, mesAMes = false, mesSel = 11, surpDado = { lead: "", ha: 0 };
+  let ultEvo = "acum";                                              // celular: última escolha dentro de Evolução
+  const bModos = MODOS.map(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.dataset.k = k; b.onclick = () => trocaModo(movel && k === "acum" ? ultEvo : k); $("modos").append(b); return b; });
+  const rotulaModos = () => { bModos[1].textContent = movel ? "Evolução" : MODOS[1][1]; };
+  rotulaModos(); addEventListener("resize", rotulaModos);
+  $("acumChk").onchange = e => trocaModo(e.target.checked ? "acum" : "periodo");
+  // ano em lista com setas (celular)
+  const anoSel = $("anoSel"), listaAnos = () => modo === "consol" || movel ? [...ANOS, TODOS] : ANOS;
+  function syncAno() {
+    const L = listaAnos();
+    if (anoSel.options.length !== L.length) anoSel.innerHTML = L.map(a => `<option value="${a}">${a === TODOS ? (movel ? "Todo o período" : "2020–2025") : a}</option>`).join("");
+    anoSel.value = ano; const i = L.indexOf(ano);
+    $("anoMais").disabled = i >= L.length - 1; $("anoMenos").disabled = i <= 0;
+  }
+  anoSel.onchange = () => { para(); escolheAno(anoSel.value); };
+  const passoAno = k => { const L = listaAnos(), i = L.indexOf(ano); if (L[i + k]) { para(); escolheAno(L[i + k]); } };
+  $("anoMais").onclick = () => passoAno(1); $("anoMenos").onclick = () => passoAno(-1);
+  const bAnos = [...ANOS, TODOS].map(a => { const b = document.createElement("button"); b.textContent = a === TODOS ? "2020–2025" : a; b.dataset.a = a; b.onclick = () => { para(); escolheAno(a); }; $("anos").append(b); return b; });
+  const cache = {};
+  const carrega = d => { if (!cache[d]) { cache[d] = new Image(); cache[d].src = `img/${d}.jpg`; } return cache[d]; };
+  // imagem nítida (10 m) quando existir: mostra a leve na hora e troca quando a nítida terminar de carregar
+  const HD = new Set(window.HD || []); let atual = null, hdImg = null;
+  function mostraImg(d) {
+    atual = d; $("img").src = carrega(d).src;
+    if (!HD.has(d)) return;
+    if (hdImg && hdImg._d === d && hdImg.complete) { $("img").src = hdImg.src; return; }
+    hdImg = new Image(); hdImg._d = d; hdImg.decoding = "async";
+    hdImg.onload = () => { if (atual === d) $("img").src = hdImg.src; };
+    hdImg.src = `img/hd/${d}.jpg`;
+  }
+  const perto = v => { let b = 0, e = 1e9; D.anos[ano].datas.forEach((x, i) => { const k = Math.abs(doy(x.d) - v); if (k < e) { e = k; b = i; } }); return b; };
+
+  // ---------- gráficos (920 x altura disponível) ----------
+  const svg = $("graf"); let W = 920, H = 480, ref = {};
+  const G = { l: 76, r: 16, t: 34, b: 40 };
+  // unidades do gráfico: px do palco 1920 na TV; no celular o gráfico tem 560 unidades de largura
+  const escG = () => movel ? svg.getBoundingClientRect().width / 560 : palco.getBoundingClientRect().width / 1920;
+  const X = d => G.l + doy(d) / 365 * (W - G.l - G.r);
+  const base = () => H - G.b, alto = () => H - G.b - G.t;
+  function eixoMeses() {
+    for (let k = 0; k <= 12; k++) { const x = G.l + k / 12 * (W - G.l - G.r); svg.append(el("line", { x1: x, x2: x, y1: base(), y2: base() + 6, stroke: "#999" })); }
+    MES.forEach((m, k) => svg.append(el("text", { x: G.l + (k + .5) / 12 * (W - G.l - G.r), y: base() + 28, "text-anchor": "middle", "font-size": 19, fill: "#5a5a5a" }, m)));
+  }
+  function eixoY(max) {
+    for (const f of [0, .25, .5, .75, 1]) {
+      const y = base() - f * alto();
+      svg.append(el("line", { x1: G.l, x2: W - G.r, y1: y, y2: y, stroke: f ? "#ececec" : "#141414", "stroke-width": f ? 1 : 2 }));
+      svg.append(el("text", { x: G.l - 10, y: y + 6, "text-anchor": "end", "font-size": 18, fill: "#5a5a5a" }, fmt(max * f)));
+    }
+  }
+  const rotulo = (x, y, txt, cor) => { const dir = x > W - 170; const t = el("text", { x: dir ? x - 12 : x + 12, y: Math.max(y, 22), "text-anchor": dir ? "end" : "start", "font-size": 24, "font-weight": 800, fill: cor }, txt); svg.append(t); return t; };
+
+  function monta() {
+    const r = svg.getBoundingClientRect(), s = escG();
+    if (!r.width) return;                                          // painel escondido (home)
+    W = Math.round(r.width / s); H = Math.max(movel ? 220 : 300, Math.round(r.height / s));
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = ""; ref = {};
+    if (modo === "consol") return vistaMes() ? montaMeses() : montaAnos();
+    if (T72()) return montaT72();
+    const A = D.anos[ano], P = POR[ano], ds = A.datas.map(x => x.d);
+    if (modo === "acum") {
+      eixoY(MAXACC); eixoMeses();
+      const Y = v => base() - v / MAXACC * alto();
+      const pts = [[G.l, base()]]; let yA = base();
+      ds.forEach((d, i) => { const x = X(d), y = Y(P.acc[i]); pts.push([x, yA], [x, y]); yA = y; });
+      pts.push([W - G.r, yA]);
+      const lin = p => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1)).join("");
+      svg.append(el("path", { d: lin(pts) + `L${W - G.r},${base()}Z`, fill: "#f1f1f1" }));                 // ano inteiro (fundo)
+      svg.append(el("path", { d: lin(pts), fill: "none", stroke: "#c4c4c4", "stroke-width": 2.5 }));
+      ref.area = el("path", { fill: "#e3001b", "fill-opacity": .85 }); svg.append(ref.area);
+      ref.pts = pts; ref.lin = lin;
+      ref.cur = el("line", { y1: G.t - 10, y2: base(), stroke: "#141414", "stroke-width": 2, "stroke-dasharray": "5 4" }); svg.append(ref.cur);
+      ref.txt = rotulo(0, 0, "", "#141414"); ref.txt.classList.add("rot-atual");
+      ref.fim = rotulo(W - G.r, yA - 12, `ano todo: ${fmt(A.total_ha)} ha`, "#8a8a8a");
+    } else {
+      eixoY(MAXCOL); eixoMeses();
+      ds.forEach(d => svg.append(el("line", { x1: X(d), x2: X(d), y1: base(), y2: base() + 6, stroke: "#141414", "stroke-width": 2 })));
+      ref.cols = ds.map((d, i) => {
+        const h = Math.max(P.novo[i] / MAXCOL * alto(), P.novo[i] > 0 ? 2 : 0);
+        const r = el("rect", { x: X(d) - 7, width: 14, y: base() - h, height: h }); svg.append(r); return r;
+      });
+      ref.cur = el("line", { y1: G.t - 10, y2: base(), stroke: "#141414", "stroke-width": 2, "stroke-dasharray": "5 4" }); svg.append(ref.cur);
+      ref.txt = rotulo(0, 0, "", "#e3001b"); ref.txt.classList.add("rot-atual");
+    }
+  }
+  // celular: histórico acumulado mês a mês (pela data do fogo); em 2020–2025, os seis anos somados
+  const vistaMes = () => movel && modo === "consol" && (ano === TODOS || mesAMes);   // 2020–2025: sempre mês a mês
+  const T72 = () => movel && ano === TODOS && modo !== "consol";                        // acúmulo/período em 2020–2025: 72 meses
+  const nDat = () => T72() ? N72 : D.anos[ano].datas.length;
+  function acumMes() {
+    const m = Array(12).fill(0);
+    for (const y of ano === TODOS ? ANOS : [ano]) for (const q of D.anos[y].queimadas) m[+q.d.slice(5, 7) - 1] += q.ha;
+    let s = 0; return m.map(v => (s += v));
+  }
+  function montaMeses() {
+    const acc = acumMes(), max = arred(Math.max(acc[11], 1)); eixoY(max);
+    const passo = (W - G.l - G.r) / 12, lg = passo * .64;
+    ref.meses = acc.map((v, k) => {
+      const h = v / max * alto(), x = G.l + passo * (k + .5);
+      const r = el("rect", { x: x - lg / 2, width: lg, y: base() - h, height: h }); svg.append(r);
+      svg.append(el("text", { x, y: base() + 28, "text-anchor": "middle", "font-size": 19, fill: "#5a5a5a" }, MES[k]));
+      return r;
+    });
+    ref.acc = acc; ref.mlab = el("text", { "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#141414" }); svg.append(ref.mlab);
+  }
+  function montaT72() {
+    const w = W - G.l - G.r;
+    const anosEixo = () => { for (let j = 0; j <= ANOS.length; j++) { const x = G.l + j / ANOS.length * w; svg.append(el("line", { x1: x, x2: x, y1: base(), y2: base() + 6, stroke: "#999" })); }
+      ANOS.forEach((a, j) => svg.append(el("text", { x: G.l + (j + .5) / ANOS.length * w, y: base() + 28, "text-anchor": "middle", "font-size": 19, fill: "#5a5a5a" }, a))); };
+    if (modo === "acum") {
+      const max = arred(SOMA), Y = v => base() - v / max * alto(); eixoY(max); anosEixo();
+      const pts = [[G.l, base()]]; let yA = base();
+      ACC72.forEach((v, k) => { const x = G.l + (k + 1) / N72 * w; pts.push([x, yA], [x, Y(v)]); yA = Y(v); });
+      const lin = p => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1)).join("");
+      svg.append(el("path", { d: lin(pts) + `L${W - G.r},${base()}Z`, fill: "#f1f1f1" }));
+      svg.append(el("path", { d: lin(pts), fill: "none", stroke: "#c4c4c4", "stroke-width": 2.5 }));
+      ref.area = el("path", { fill: "#e3001b", "fill-opacity": .85 }); svg.append(ref.area); ref.pts = pts; ref.lin = lin;
+    } else {
+      const max = arred(Math.max(...NOVO72)), bw = w / N72 * .72; eixoY(max); anosEixo(); ref.max = max;
+      ref.cols = NOVO72.map((v, k) => { const h = Math.max(v / max * alto(), v > 0 ? 2 : 0);
+        const r = el("rect", { x: G.l + (k + .5) / N72 * w - bw / 2, width: bw, y: base() - h, height: h }); svg.append(r); return r; });
+    }
+    ref.cur = el("line", { y1: G.t - 10, y2: base(), stroke: "#141414", "stroke-width": 2, "stroke-dasharray": "5 4" }); svg.append(ref.cur);
+    ref.txt = rotulo(0, 0, "", modo === "acum" ? "#141414" : "#e3001b");
+  }
+  function atualizaT72() {
+    const w = W - G.l - G.r, x = G.l + (idx + (modo === "acum" ? 1 : .5)) / N72 * w, dir = x > W - 170;
+    for (const k of ["x1", "x2"]) ref.cur.setAttribute(k, x);
+    ref.txt.setAttribute("x", dir ? x - 12 : x + 12); ref.txt.setAttribute("text-anchor", dir ? "end" : "start");
+    if (modo === "acum") {
+      const c = ref.pts.filter(p => p[0] <= x + .01), y = c[c.length - 1][1];
+      ref.area.setAttribute("d", ref.lin(c) + `L${x},${base()}L${G.l},${base()}Z`);
+      ref.txt.textContent = `${fmt(ACC72[idx])} ha`; ref.txt.setAttribute("y", Math.max(y - 12, 22));
+    } else {
+      ref.cols.forEach((r, i) => r.setAttribute("fill", i === idx ? "#e3001b" : i < idx ? "#ffb3b3" : "#dedede"));
+      ref.txt.textContent = NOVO72[idx] >= 1 ? `+${fmt(NOVO72[idx])} ha` : "0 ha";
+      ref.txt.setAttribute("y", Math.max(base() - NOVO72[idx] / ref.max * alto() - 8, 22));
+    }
+  }
+  function montaAnos() {
+    const max = arred(Math.max(...ANOS.map(a => D.anos[a].total_ha)));
+    eixoY(max);
+    const n = ANOS.length, passo = (W - G.l - G.r) / n, lg = passo * .62;
+    ref.barras = ANOS.map((a, k) => {
+      const v = D.anos[a].total_ha, h = v / max * alto(), x = G.l + passo * (k + .5);
+      const r = el("rect", { x: x - lg / 2, width: lg, y: base() - h, height: h }); r.dataset.a = a; svg.append(r);
+      svg.append(el("text", { x, y: base() - h - 10, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#141414" }, fmt(v)));
+      svg.append(el("text", { x, y: base() + 30, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: "#141414" }, a));
+      return r;
+    });
+  }
+  // celular: mini gráfico no mapa (mesma leitura do gráfico grande, em miniatura)
+  function miniGraf() {
+    if (!movel) return;
+    const sv = $("mgSvg"), Wm = 120, Hm = 38, R = "#e3001b", PALE = "#ffb3b3", CINZA = "#dedede";
+    sv.innerHTML = ""; sv.append(el("line", { x1: 0, x2: Wm, y1: Hm, y2: Hm, stroke: "#141414", "stroke-width": 1 }));
+    if (vistaMes()) {
+      const acc = acumMes(), mx = Math.max(acc[11], 1), pw = Wm / 12;
+      acc.forEach((v, k) => { const h = v / mx * (Hm - 2);
+        sv.append(el("rect", { x: k * pw + pw * .15, width: pw * .7, y: Hm - h, height: h, fill: k === mesSel ? R : k < mesSel ? PALE : CINZA })); });
+      $("mgTit").textContent = ano === TODOS ? "Até o mês, 2020–25" : `Até o mês, ${ano}`; $("mgVal").innerHTML = `${fmt(acc[mesSel])}<small>ha</small>`;
+      return;
+    }
+    if (T72()) {
+      if (modo === "acum") {
+        const Y = v => Hm - v / SOMA * (Hm - 2); let d = `M0,${Hm}`, yA = Hm, dc = "";
+        ACC72.forEach((v, k) => { const x = ((k + 1) / N72 * Wm).toFixed(1); d += `L${x},${yA.toFixed(1)}L${x},${Y(v).toFixed(1)}`; yA = Y(v); if (k === idx) dc = d + `L${x},${Hm}Z`; });
+        sv.append(el("path", { d: d + `L${Wm},${Hm}Z`, fill: "#ececec" })); sv.append(el("path", { d: dc, fill: R }));
+        $("mgTit").textContent = "Acumulado 2020–2025"; $("mgVal").innerHTML = `${fmt(ACC72[idx])}<small>de ${fmt(SOMA)} ha</small>`;
+      } else {
+        const mx = Math.max(...NOVO72, 1);
+        NOVO72.forEach((v, k) => { const h = Math.max(v / mx * (Hm - 2), v > 0 ? 1.5 : 0);
+          sv.append(el("rect", { x: k / N72 * Wm, width: Wm / N72 * .8, y: Hm - h, height: h, fill: k === idx ? R : k < idx ? PALE : CINZA })); });
+        $("mgTit").textContent = "Por mês"; $("mgVal").innerHTML = `${NOVO72[idx] >= 1 ? "+" : ""}${fmt(NOVO72[idx])}<small>ha</small>`;
+      }
+      return;
+    }
+    if (modo === "consol") {
+      const mx = Math.max(...ANOS.map(a => D.anos[a].total_ha)), n = ANOS.length, pw = Wm / n;
+      ANOS.forEach((a, k) => { const h = D.anos[a].total_ha / mx * (Hm - 2);
+        sv.append(el("rect", { x: k * pw + pw * .18, width: pw * .64, y: Hm - h, height: h, fill: ano === TODOS || a === ano ? R : PALE })); });
+      const v = ano === TODOS ? SOMA : D.anos[ano].total_ha;
+      $("mgTit").textContent = ano === TODOS ? "Por ano, 2020–2025" : `Ano de ${ano}`; $("mgVal").innerHTML = `${fmt(v)}<small>ha</small>`;
+      return;
+    }
+    const A = D.anos[ano], P = POR[ano], xs = A.datas.map(x => doy(x.d) / 365 * Wm);
+    if (modo === "acum") {
+      const mx = Math.max(A.total_ha, 1), Y = v => Hm - v / mx * (Hm - 2);
+      let d = `M0,${Hm}`, yA = Hm, dc = "";
+      xs.forEach((x, i) => { d += `L${x.toFixed(1)},${yA.toFixed(1)}L${x.toFixed(1)},${Y(P.acc[i]).toFixed(1)}`; yA = Y(P.acc[i]); if (i === idx) dc = d + `L${x.toFixed(1)},${Hm}Z`; });
+      sv.append(el("path", { d: d + `L${Wm},${yA.toFixed(1)}L${Wm},${Hm}Z`, fill: "#ececec" }));
+      sv.append(el("path", { d: dc, fill: R }));
+      $("mgTit").textContent = "Acumulado no ano"; $("mgVal").innerHTML = `${fmt(P.acc[idx])}<small>de ${fmt(A.total_ha)} ha</small>`;
+    } else {
+      const mx = Math.max(...P.novo, 1);
+      xs.forEach((x, i) => { const h = Math.max(P.novo[i] / mx * (Hm - 2), P.novo[i] > 0 ? 1.5 : 0);
+        sv.append(el("rect", { x: x - 1.6, width: 3.2, y: Hm - h, height: h, fill: i === idx ? R : i < idx ? PALE : CINZA })); });
+      $("mgTit").textContent = "Por período"; $("mgVal").innerHTML = `${P.novo[idx] >= 1 ? "+" : ""}${fmt(P.novo[idx])}<small>ha</small>`;
+    }
+  }
+  // celular: linha do tempo e lista de datas seguem a visão (datas das imagens, meses ou 72 meses)
+  const dataSel = $("dataSel");
+  function syncTempo() {
+    const tipo = T72() ? "72" : vistaMes() ? "mes" : modo === "consol" ? "ano" : "d" + ano, sl = $("slider");
+    $("trilho").classList.toggle("off", tipo === "ano");
+    if (sl._tipo !== tipo) {
+      sl._tipo = tipo; sl.max = tipo === "72" ? N72 - 1 : tipo === "mes" ? 11 : 365;
+      const tk = $("ticks"); tk.innerHTML = "";
+      const marca = (txt, f) => { const e = document.createElement("span"); e.textContent = txt; e.style.left = (f * 100) + "%"; tk.append(e); };
+      if (tipo === "72") ANOS.forEach((a, j) => marca(a, (j * 12 + 5.5) / (N72 - 1)));
+      else if (tipo === "mes") MES.forEach((m, k) => marca(m, k / 11));
+      else if (tipo !== "ano") MES.forEach((m, k) => marca(m, (k + .5) / 12));
+      dataSel.innerHTML = tipo === "72" ? ACC72.map((v, k) => `<option value="${k}">${MES[k % 12]} ${ANOS[Math.floor(k / 12)]}</option>`).join("")
+        : tipo === "mes" ? MES.map((m, k) => `<option value="${k}">até ${m}</option>`).join("")
+        : tipo === "ano" ? `<option value="0">ano inteiro</option>`
+        : D.anos[ano].datas.map((x, i) => `<option value="${i}">${dataBR(x.d)[0]}</option>`).join("");
+    }
+    const v = tipo === "72" ? idx : tipo === "mes" ? mesSel : tipo === "ano" ? 0 : idx;
+    sl.value = tipo === "72" || tipo === "mes" ? v : tipo === "ano" ? 0 : doy(D.anos[ano].datas[idx].d);
+    dataSel.value = v; dataSel.disabled = tipo === "ano";
+    // a linha do tempo de baixo do gráfico repete a de cima
+    const sg = $("sliderG"); $("trilhoG").classList.toggle("off", tipo === "ano");
+    if (sg._tipo !== tipo) { sg._tipo = tipo; sg.max = sl.max; $("ticksG").innerHTML = $("ticks").innerHTML; }
+    sg.value = sl.value;
+  }
+  dataSel.onchange = () => { para(); const v = +dataSel.value; if (vistaMes()) { mesSel = v; render(); } else vai(v); };
+  function atualiza() {
+    if (movel) syncTempo();
+    miniGraf();
+    $("mapaRes").textContent = `· ${$("dia").textContent} ${$("ano").textContent}`.trim();
+    $("legMini").textContent = $("legTxt").textContent;
+    if (vistaMes()) {
+      ref.meses.forEach((r, k) => r.setAttribute("fill", k === mesSel ? "#e3001b" : k < mesSel ? "#ffb3b3" : "#dedede"));
+      const r = ref.meses[mesSel], v = ref.acc[mesSel];
+      ref.mlab.setAttribute("x", +r.getAttribute("x") + +r.getAttribute("width") / 2); ref.mlab.setAttribute("y", Math.max(+r.getAttribute("y") - 8, 20));
+      ref.mlab.textContent = fmt(v);
+      const per = ano === TODOS ? `jan ao fim de ${MES[mesSel]}, somando 2020 a 2025` : `1 jan ao fim de ${MES[mesSel]} de ${ano}`;
+      dica(0, 0, `<div class="dt">Recorte · acumulado</div><div class="per">${per}</div><div class="val">${fmt(v)} ha</div><div class="sub">queimados até o fim do mês</div>${eqHTML(v)}`);
+      return;
+    }
+    if (modo === "consol") {
+      ref.barras.forEach(r => r.setAttribute("fill", ano === TODOS || r.dataset.a === ano ? "#e3001b" : "#ffb3b3"));
+      if (ano === TODOS) dica(W / 2 - 280, G.t + 10, `<div class="dt">Recorte</div><div class="per">2020 a 2025</div><div class="val">${fmt(SOMA)} ha</div><div class="sub">somando os seis anos</div>${eqHTML(SOMA)}`, true);
+      else {
+        const b = ref.barras.find(r => r.dataset.a === ano), bx = +b.getAttribute("x") + +b.getAttribute("width") / 2, by = +b.getAttribute("y");
+        const v = D.anos[ano].total_ha;
+        dica(bx, by, `<div class="dt">Recorte</div><div class="per">1 jan a 31 dez de ${ano}</div><div class="val">${fmt(v)} ha</div><div class="sub">queimados no ano</div>${eqHTML(v)}`);
+      }
+      return;
+    }
+    if (T72()) return atualizaT72();
+    const P = POR[ano], d = D.anos[ano].datas[idx].d, x = X(d);
+    for (const k of ["x1", "x2"]) ref.cur.setAttribute(k, x);
+    if (modo === "acum") {
+      const c = ref.pts.filter(p => p[0] <= x + .01), y = c[c.length - 1][1];
+      ref.area.setAttribute("d", ref.lin(c) + `L${x},${base()}L${G.l},${base()}Z`);
+      ref.txt.textContent = `${fmt(P.acc[idx])} ha`; ref.txt.setAttribute("x", x > W - 170 ? x - 12 : x + 12);
+      ref.txt.setAttribute("text-anchor", x > W - 170 ? "end" : "start"); ref.txt.setAttribute("y", Math.max(y - 12, 22));
+      ref.fim.style.display = idx === D.anos[ano].datas.length - 1 ? "none" : "";
+      const [dia, Y] = dataBR(d), ant = idx > 0 ? dataBR(D.anos[ano].datas[idx - 1].d)[0] : "1 jan";
+      dica(x, y, `<div class="dt">Recorte · acumulado</div><div class="per">1 jan a ${dia} de ${Y}</div><div class="val">${fmt(P.acc[idx])} ha</div><div class="sub">queimados no ano até esta data</div>${eqHTML(P.acc[idx])}<div class="extra">Nesta imagem (${ant} a ${dia}): +${fmt(P.novo[idx])} ha</div>`);
+    } else {
+      ref.cols.forEach((r, i) => r.setAttribute("fill", i === idx ? "#e3001b" : i < idx ? "#ffb3b3" : "#dedede"));
+      const h = P.novo[idx] / MAXCOL * alto();
+      ref.txt.textContent = P.novo[idx] >= 1 ? `+${fmt(P.novo[idx])} ha` : "0 ha";
+      ref.txt.setAttribute("x", x > W - 170 ? x - 14 : x + 14); ref.txt.setAttribute("text-anchor", x > W - 170 ? "end" : "start");
+      ref.txt.setAttribute("y", Math.max(base() - h - 8, 22));
+      const [dia, Y] = dataBR(d), ant = idx > 0 ? dataBR(D.anos[ano].datas[idx - 1].d)[0] : "1 jan";
+      dica(x, base() - h, `<div class="dt">Recorte · período</div><div class="per">${ant} a ${dia} de ${Y}</div><div class="val">${fmt(P.novo[idx])} ha</div><div class="sub">queimados entre as duas imagens</div>${eqHTML(P.novo[idx])}`);
+    }
+  }
+  // posiciona a dica ao lado do ponto (x, y em unidades do gráfico = px do palco)
+  function dica(x, y, html, fixo) {
+    const el = $("dica"); el.innerHTML = html; el.classList.add("on");
+    if (movel) return;                                             // no celular a dica fica abaixo do gráfico
+    const sc = escG(), rs = svg.getBoundingClientRect(), rg = svg.parentElement.getBoundingClientRect();
+    const ox = (rs.left - rg.left) / sc, oy = (rs.top - rg.top) / sc, w = el.offsetWidth || 420, h = el.offsetHeight || 340;
+    let left = fixo ? x : (x > W * 0.6 ? x - w - 28 : x + 28);
+    let top = fixo ? y : y - h / 2;
+    top = Math.max(G.t - 20, Math.min(H - G.b - h, top));
+    el.style.left = (ox + left) + "px"; el.style.top = (oy + top) + "px";
+  }
+  // clicar/arrastar no gráfico muda a data (ou o ano, na visão consolidada)
+  let arrasta = false;
+  const pega = e => {
+    const r = svg.getBoundingClientRect(), xv = (e.clientX - r.left) / r.width * W;
+    if (vistaMes()) { const k = Math.floor((xv - G.l) / ((W - G.l - G.r) / 12)); if (k >= 0 && k < 12 && k !== mesSel) { mesSel = k; render(); } }
+    else if (T72()) { const k = Math.floor((xv - G.l) / (W - G.l - G.r) * N72); if (k >= 0 && k < N72 && k !== idx) vai(k); }
+    else if (modo === "consol") { const k = Math.floor((xv - G.l) / ((W - G.l - G.r) / ANOS.length)); if (ANOS[k] && ANOS[k] !== ano) escolheAno(ANOS[k]); }
+    else vai(perto((xv - G.l) / (W - G.l - G.r) * 365));
+  };
+  svg.addEventListener("pointerdown", e => { if (movel) return; arrasta = true; svg.setPointerCapture(e.pointerId); para(); pega(e); });
+  svg.addEventListener("pointermove", e => arrasta && pega(e));
+  svg.addEventListener("pointerup", () => (arrasta = false));
+  addEventListener("resize", () => { monta(); render(); });
+  function foco(on = !palco.classList.contains("foco")) {
+    palco.classList.toggle("foco", on);
+    $("foco").setAttribute("aria-pressed", on);
+    $("foco").textContent = on ? "✕ Voltar ao mapa" : "⛶ Gráfico em tela cheia";
+    monta(); render(); aplicaZoom();
+  }
+  $("foco").onclick = () => foco();
+  $("gVista").onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    mesAMes = b.dataset.v === "mes"; mesSel = 11;
+    for (const x of $("gVista").children) x.setAttribute("aria-pressed", x === b);
+    monta(); render(); };
+
+  // ---------- modo, ano, data ----------
+  function trocaModo(k) {
+    para(); modo = k;
+    bModos.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === modo));
+    if (movel) {                                                     // celular: "Evolução" fica marcado nas duas formas
+      if (modo !== "consol") ultEvo = modo;
+      bModos[1].setAttribute("aria-pressed", modo !== "consol");
+      $("subEvol").hidden = modo === "consol";
+      $("acumChk").checked = modo === "acum";
+    }
+    $("trilho").classList.toggle("off", modo === "consol");
+    $("play").disabled = modo === "consol" && !movel;            // celular: na consolidada reproduz ano a ano
+    box.classList.toggle("semzoom", !podeZoom());
+    if (!podeZoom()) { Z = 1; TX = TY = 0; } aplicaZoom();
+    bAnos.forEach(b => { if (b.dataset.a === TODOS) b.style.display = modo === "consol" ? "" : "none"; });
+    if (modo === "consol") ano = TODOS;
+    else if (ano === TODOS && !movel) ano = "2024";
+    escolheAno(ano, true);
+  }
+  function escolheAno(a, manterData) {
+    if (a === TODOS && modo !== "consol" && !movel) a = "2024";
+    const mudou = a !== ano; ano = a;
+    bAnos.forEach(b => b.setAttribute("aria-pressed", b.dataset.a === a));
+    syncAno();
+    if (a !== TODOS) D.anos[a].datas.forEach(x => carrega(x.d));
+    else if (movel && modo !== "consol") FUNDO72.forEach(carrega);
+    if (mudou || !manterData) idx = 0;
+    monta(); vai(idx);
+  }
+  function vai(i) {
+    if (modo !== "consol") { const n = nDat(); idx = Math.max(0, Math.min(n - 1, i)); }
+    render();
+  }
+  function render() {
+    if (palco.hidden) return;                                      // na home: desenha ao abrir o painel
+    const lado = $("lado");
+    if (modo === "consol") {
+      const todos = ano === TODOS, fundo = POR[todos ? ANOS[ANOS.length - 1] : ano].fundo;
+      mostraImg(fundo);
+      const vm = vistaMes(), ate = vm ? mesSel : 11;              // celular, mês a mês: só até o fim do mês escolhido
+      for (const a of ANOS) GR[a].forEach(p => (p.style.display = (todos || a === ano) && p._mo <= ate ? "" : "none"));
+      $("dia").textContent = todos ? "2020–2025" : ano; $("ano").textContent = ""; $("dia").classList.toggle("longo", todos);
+      if (vm) { $("dia").textContent = `até ${MES[mesSel]}`; $("ano").textContent = todos ? "2020–2025" : ano; }
+      $("ha").innerHTML = `${fmt(todos ? SOMA : D.anos[ano].total_ha)}<small>ha</small>`;
+      $("rot").textContent = todos ? "queimados, somando os seis anos" : `queimados em ${ano}`;
+      lado.innerHTML = todos ? "" : `Média 2020–2025: <b>${fmt(SOMA / ANOS.length)} ha/ano</b>`;
+      $("gTit").textContent = "Histórico de queimadas, 2020 a 2025";
+      $("gExp").textContent = "Área queimada em cada ano (ha). Clique numa coluna para ver o ano no mapa.";
+      $("gVista").hidden = todos;                                // 2020–2025: sempre mês a mês
+      if (vistaMes()) {
+        $("gTit").textContent = todos ? "Acumulado mês a mês, 2020 a 2025" : `Acumulado mês a mês em ${ano}`;
+        $("gExp").textContent = todos ? "Área queimada até o fim de cada mês, somando os seis anos (ha). Use a linha do tempo abaixo para escolher o mês." : "Área queimada desde 1º de janeiro até o fim de cada mês (ha). Use a linha do tempo abaixo para escolher o mês.";
+      }
+      $("legTxt").textContent = todos ? "área queimada 2020–2025" : `área queimada em ${ano}`;
+      $("modoTxt").textContent = `Fundo: imagem de ${dataBR(fundo).join(" ")}.`;
+      equiv(todos ? SOMA : D.anos[ano].total_ha);
+      surpDado = { lead: todos ? "De 2020 a 2025, o fogo queimou" : `Em ${ano}, o fogo queimou`, ha: todos ? SOMA : D.anos[ano].total_ha };
+      if (vm && mesSel < 11) {
+        const v = acumMes()[mesSel];
+        $("ha").innerHTML = `${fmt(v)}<small>ha</small>`;
+        $("rot").textContent = todos ? `queimados de jan ao fim de ${MES[mesSel]}, somando os seis anos` : `queimados em ${ano} até o fim de ${MES[mesSel]}`;
+        $("legTxt").textContent = todos ? `área queimada de jan a ${MES[mesSel]}, 2020–2025` : `área queimada de jan a ${MES[mesSel]} de ${ano}`;
+        surpDado = { lead: todos ? `De 2020 a 2025, somando só os meses de janeiro a ${MES[mesSel]}, o fogo queimou` : `De 1º de janeiro ao fim de ${MES[mesSel]} de ${ano}, o fogo queimou`, ha: v };
+      }
+      atualiza(); return;
+    }
+    $("gVista").hidden = true;
+    if (T72()) {
+      const m = idx % 12, Y = ANOS[Math.floor(idx / 12)], acum = modo === "acum";
+      mostraImg(FUNDO72[idx]);
+      for (const a of ANOS) GR[a].forEach(p => (p.style.display = acum ? (p._k <= idx ? "" : "none") : (p._k === idx ? "" : "none")));
+      $("dia").textContent = MES[m]; $("ano").textContent = Y; $("dia").classList.remove("longo");
+      lado.innerHTML = `Total 2020–2025: <b>${fmt(SOMA)} ha</b>`;
+      $("ha").innerHTML = `${fmt(acum ? ACC72[idx] : NOVO72[idx])}<small>ha</small>`;
+      $("rot").textContent = acum ? `queimados de jan de 2020 até o fim de ${MES[m]} de ${Y}` : `queimados em ${MES[m]} de ${Y}`;
+      $("gTit").textContent = acum ? "Queimadas acumuladas, 2020 a 2025" : "Queimadas não acumuladas, mês a mês, 2020 a 2025";
+      $("gExp").textContent = acum ? "Área queimada somada desde jan/2020, mês a mês (ha). Use a linha do tempo abaixo para escolher o mês." : "Área queimada em cada mês (ha). Use a linha do tempo abaixo para escolher o mês.";
+      $("legTxt").textContent = acum ? "área queimada desde jan 2020 até este mês" : "área queimada neste mês";
+      $("modoTxt").textContent = acum ? "As áreas se somam mês a mês, de 2020 a 2025." : `Só o que queimou em ${MES[m]} de ${Y}.`;
+      equiv(null);
+      surpDado = acum ? { lead: `De janeiro de 2020 ao fim de ${MES[m]} de ${Y}, o fogo queimou`, ha: ACC72[idx] } : { lead: `Em ${MES[m]} de ${Y}, o fogo queimou`, ha: NOVO72[idx] };
+      atualiza(); return;
+    }
+    const A = D.anos[ano], P = POR[ano], x = A.datas[idx], [dia, Y] = dataBR(x.d);
+    $("slider").value = doy(x.d);
+    mostraImg(x.d);
+    for (const a of ANOS) GR[a].forEach(p => (p.style.display = a === ano && (modo === "acum" ? p._i <= idx : p._i === idx) ? "" : "none"));
+    $("dia").textContent = dia; $("ano").textContent = Y; $("dia").classList.remove("longo");
+    const pctAno = v => { const p = A.total_ha > 0 ? v / A.total_ha * 100 : 0; return (p > 0 && p < 10 ? Math.round(p * 10) / 10 : Math.round(p)).toLocaleString("pt-BR"); };
+    const nuvem = !movel && x.nuvem >= 1 ? `<br><span style="color:var(--muted);font-size:17px">Nuvem sobre o município: ${x.nuvem}%</span>` : "";
+    if (modo === "acum") {
+      $("ha").innerHTML = `${fmt(P.acc[idx])}<small>ha</small>${movel ? `<span class="haPct">${pctAno(P.acc[idx])}% das queimadas do ano todo</span>` : ""}`; $("rot").textContent = `queimados em ${Y} até esta data`;
+      lado.innerHTML = movel ? "" : `Ano todo: <b>${fmt(A.total_ha)} ha</b>${nuvem}`;
+      $("gTit").textContent = movel ? `Queimadas acumuladas em ${Y}` : `Evolução do acúmulo de queimadas em ${Y}`;
+      $("gExp").textContent = "Área queimada acumulada desde 1º de janeiro (ha). Cinza = o ano inteiro.";
+      $("legTxt").textContent = "área queimada no ano até esta data";
+      $("modoTxt").textContent = "As áreas ficam no mapa até o fim do ano.";
+      equiv(idx === A.datas.length - 1 ? P.acc[idx] : null);
+      surpDado = { lead: idx === A.datas.length - 1 ? `Em ${Y}, o fogo queimou` : `De 1º de janeiro a ${dia} de ${Y}, o fogo queimou`, ha: P.acc[idx] };
+    } else {
+      const ant = idx > 0 ? dataBR(A.datas[idx - 1].d)[0] : `1 jan`;
+      $("ha").innerHTML = `${fmt(P.novo[idx])}<small>ha</small>${movel ? `<span class="haPct">${pctAno(P.novo[idx])}% das queimadas do ano todo</span>` : ""}`; $("rot").textContent = `queimados entre ${ant} e ${dia}`;
+      lado.innerHTML = movel ? "" : `Ano todo: <b>${fmt(A.total_ha)} ha</b>${nuvem}`;   // celular: % do ano ao lado do número
+      $("gTit").textContent = movel ? `Queimadas não acumuladas em ${Y}` : `Queimadas por período em ${Y}`;
+      $("gExp").textContent = "Área queimada nova em cada imagem, desde a imagem anterior (ha).";
+      $("legTxt").textContent = "área queimada neste período";
+      $("modoTxt").textContent = `Só o que queimou entre ${ant} e ${dia}.`;
+      equiv(null);
+      surpDado = { lead: `Entre ${ant} e ${dia} de ${Y}, o fogo queimou`, ha: P.novo[idx] };
+    }
+    atualiza();
+  }
+  $("slider").oninput = e => { para(); const v = +e.target.value;
+    if (vistaMes()) { mesSel = v; render(); } else if (T72()) vai(v); else vai(perto(v)); };
+  $("slider").onchange = () => render();
+  $("sliderG").oninput = e => { $("slider").value = e.target.value; $("slider").oninput({ target: $("slider") }); };
+  $("sliderG").onchange = () => render();
+  const passo = k => {
+    if (vistaMes()) { mesSel = Math.max(0, Math.min(11, mesSel + k)); render(); }
+    else if (modo === "consol") { const L = [...ANOS, TODOS], i = L.indexOf(ano); escolheAno(L[Math.max(0, Math.min(L.length - 1, i + k))]); }
+    else vai(idx + k);
+  };
+  $("ant").onclick = () => { para(); passo(-1); };
+  $("prox").onclick = () => { para(); passo(1); };
+  function para() { clearInterval(timer); timer = null; $("play").setAttribute("aria-pressed", "false"); $("play").textContent = "▶ Reproduzir"; }
+  $("play").onclick = () => {
+    if (timer) return para();
+    if (vistaMes()) {                                              // celular, mês a mês: jan → dez
+      if (mesSel >= 11) { mesSel = 0; render(); }
+      $("play").setAttribute("aria-pressed", "true"); $("play").textContent = "❚❚ Pausar";
+      timer = setInterval(() => { mesSel++; render(); if (mesSel >= 11) para(); }, 900);
+      return;
+    }
+    if (modo === "consol") {                                       // celular: 2020, 2021, ... e por fim 2020–2025
+      const L = [...ANOS, TODOS];
+      if (ano === TODOS) escolheAno(ANOS[0]);
+      $("play").setAttribute("aria-pressed", "true"); $("play").textContent = "❚❚ Pausar";
+      timer = setInterval(() => { const i = L.indexOf(ano); escolheAno(L[i + 1]); if (i + 1 >= L.length - 1) para(); }, 1200);
+      return;
+    }
+    if (idx >= nDat() - 1) vai(0);
+    $("play").setAttribute("aria-pressed", "true"); $("play").textContent = "❚❚ Pausar";
+    timer = setInterval(() => { if (idx >= nDat() - 1) para(); else vai(idx + 1); }, T72() ? 600 : 900);
+  };
+  // celular: textos de apoio escondidos atrás de um "?" (toque abre/fecha; tocar fora fecha)
+  const fechaAjuda = exceto => document.querySelectorAll(".aberto").forEach(c => { if (c !== exceto) { c.classList.remove("aberto"); c.querySelector(".ajuda").setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".ajuda");
+    if (!b) return fechaAjuda();
+    const c = b.closest(".tile, .leg, .anoMovel, .tituloRow"), on = !c.classList.contains("aberto");
+    fechaAjuda(c); c.classList.toggle("aberto", on); b.setAttribute("aria-expanded", on);
+  });
+  // pop-up de metodologia
+  // celular: cartão do mapa recolhível
+  $("mapaTog").onclick = () => {
+    const dir = document.querySelector(".dir"), on = !dir.classList.toggle("recolhido");
+    $("mapaTog").setAttribute("aria-expanded", on); $("mapaTog").textContent = on ? "▲ Recolher mapa" : "▼ Expandir mapa";
+    if (!on) para(); else requestAnimationFrame(aplicaZoom);
+  };
+  // celular: "Quanto isto representa?" mostra a área queimada em estádios e bosques
+  const surp = $("surp");
+  function abreSurp() {
+    para(); const { lead, ha } = surpDado;
+    // 3 a 8 set 2024: o maior intervalo entre imagens de 2020 a 2025 (1.472 ha)
+    $("surpRec").hidden = !(modo === "periodo" && !T72() && ano === "2024" && D.anos["2024"].datas[idx]?.d === "2024-09-08");
+    $("surpCorpo").innerHTML = ha >= 0.5
+      ? `<p class="surpLead">${lead}</p><div class="surpHa">${fmt(ha)}<small>hectares em Marília</small></div><p class="surpTxt">É o mesmo que:</p>
+         <div class="surpEqs"><div class="surpEq">${ICO_EST}<b>${eqN(ha / HA_ESTADIO)}</b><span>Estádios Abreuzão</span></div>
+         <div class="surpOu">ou</div>
+         <div class="surpEq">${ICO_BOS}<b>${eqN(ha / HA_BOSQUE)}</b><span>Bosques Municipais</span></div>
+         <div class="surpOu">ou</div>
+         <div class="surpEq">${ICO_AERO}<b>${eqN(ha / HA_AERO)}</b><span>Aeroportos da cidade</span></div></div>`
+      : `<p class="surpLead">${lead.replace(", o fogo queimou", "")}, o satélite não encontrou queimadas novas em Marília.</p><p class="surpTxt">É assim que deveria ser o ano todo. Em 2020–2025, porém, o fogo queimou ${fmt(SOMA)} ha, o mesmo que ${fmt(SOMA / HA_ESTADIO)} Estádios Abreuzão, ${eqN(SOMA / HA_BOSQUE)} Bosques Municipais ou ${eqN(SOMA / HA_AERO)} Aeroportos da cidade.</p>`;
+    surp.hidden = false; surp.scrollTop = 0; document.querySelector(".surpCaixa").scrollTop = 0; $("surpFecha").focus({ preventScroll: true });   // abre no topo
+  }
+  const fechaSurp = () => { surp.hidden = true; $("surpBtn").focus(); };
+  $("surpBtn").onclick = abreSurp; $("surpFecha").onclick = fechaSurp; $("surpOk").onclick = fechaSurp;
+  surp.addEventListener("click", e => { if (e.target === surp) fechaSurp(); });
+  const met = $("met");
+  const abreMet = () => { para(); met.hidden = false; $("metFecha").focus(); };
+  const fechaMet = () => { met.hidden = true; $("metBtn").focus(); };
+  $("metBtn").onclick = abreMet; $("metFecha").onclick = fechaMet;
+  met.addEventListener("click", e => { if (e.target === met) fechaMet(); });
+  // telas: home (sem hash) e painel de queimadas (#queimadas)
+  function rota() {
+    const painel = location.hash === "#queimadas";
+    home.hidden = painel; palco.hidden = !painel;
+    if (painel) { ajusta(); monta(); render(); aplicaZoom(); }
+    else { para(); if (!met.hidden) met.hidden = true; surp.hidden = true; }
+    scrollTo(0, 0);
+  }
+  addEventListener("hashchange", rota);
+  $("inicio").onclick = () => { location.hash = ""; };
+  $("voltarIni").onclick = () => { location.hash = ""; };
+  $("reiniciar").onclick = () => { reinicia(); scrollTo({ top: 0, behavior: "smooth" }); };
+  // celular: tocar no Recorte (no mapa) leva de volta ao filtro, que pisca
+  const vaiFiltro = () => {
+    if (!movel) return;
+    const t = document.querySelector(".topo");
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
+    t.classList.remove("pisca"); void t.offsetWidth; t.classList.add("pisca");
+  };
+  document.getElementById("dia").closest(".chip").addEventListener("click", vaiFiltro);
+  $("chipG").addEventListener("click", vaiFiltro);
+  $("chipG").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); vaiFiltro(); } });
+  // celular: o recorte do gráfico repete o do mapa
+  const copiaRecorte = () => { $("diaG").textContent = $("dia").textContent; $("anoG").textContent = $("ano").textContent; };
+  new MutationObserver(copiaRecorte).observe(document.getElementById("dia").parentElement, { childList: true, characterData: true, subtree: true }); copiaRecorte();
+  addEventListener("keydown", e => {
+    if (!home.hidden) { if (e.key === "1" || e.key.toLowerCase() === "q") location.hash = "queimadas"; return; }
+    if (met.hidden && e.key.toLowerCase() === "h") { location.hash = ""; return; }
+    if (!surp.hidden) { if (e.key === "Escape") { e.preventDefault(); fechaSurp(); } return; }
+    if (!met.hidden) { if (e.key === "Escape") { e.preventDefault(); fechaMet(); } return; }
+    if (e.key.toLowerCase() === "m") { e.preventDefault(); abreMet(); return; }
+    if (e.target.tagName === "INPUT" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+    const k = e.key.toLowerCase();
+    if (e.key === "ArrowRight") { para(); passo(1); }
+    else if (e.key === "ArrowLeft") { para(); passo(-1); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      para(); const L = modo === "consol" ? [...ANOS, TODOS] : ANOS, i = L.indexOf(ano), j = i + (e.key === "ArrowDown" ? 1 : -1);
+      if (L[j]) escolheAno(L[j]);
+    }
+    else if (e.key === " ") { if (modo !== "consol") $("play").click(); }
+    else if (["1","2","3"].includes(k)) trocaModo(MODOS[+k-1][0]);
+    else if (k === "+" || k === "=") $("zMais").click();
+    else if (k === "-" || k === "_") $("zMenos").click();
+    else if (k === "0") $("zReset").click();
+    else if (k === "n") $("zNomes").click();
+    else if (k === "g") foco();
+    else if (k === "e" && !movel) expande();
+    else if (e.key === "Escape" && palco.classList.contains("foco")) foco(false);
+    else if (k === "f") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+    else return;
+    e.preventDefault();
+  });
+  trocaModo("consol");
+  // celular: começa (e "Reiniciar" volta) na semana com mais queimadas, 3 a 8 set 2024, não acumuladas
+  function reinicia() {
+    para(); surp.hidden = true; fechaAjuda();
+    const dir = document.querySelector(".dir"); if (dir.classList.contains("recolhido")) $("mapaTog").click();
+    $("zReset").click(); $("rotulos").classList.remove("off"); $("zNomes").setAttribute("aria-pressed", "true");
+    mesAMes = false; trocaModo("periodo"); escolheAno("2024");
+    const i = D.anos["2024"].datas.findIndex(x => x.d === "2024-09-08"); if (i >= 0) vai(i);
+  }
+  if (movel) reinicia();
+  rota();
+})();
+</script>
+</body>
+</html>
