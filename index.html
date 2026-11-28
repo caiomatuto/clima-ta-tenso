@@ -250,7 +250,7 @@ html.movel .cIr, html.movel .card.off .cIr { font-size: 13px; margin-top: 8px; }
 html.movel .badge { top: 12px; right: 12px; font-size: 10px; padding: 4px 8px; }
 html.movel .hRodape { margin-top: 28px; font-size: 12px; }
 html.movel .hQr { display: none; }
-.hCred { display: none; }
+.hCred, .pctTV { display: none; }
 html.movel .hCred { display: block; margin-top: 22px; background: var(--card); border-radius: 18px; box-shadow: var(--sh); padding: 16px 16px 14px; }
 html.movel .hCred p { margin: 0; font-size: 15px; line-height: 1.45; color: #3a3833; }
 html.movel .hCred p b { color: var(--fg); font-weight: 700; }
@@ -482,9 +482,112 @@ html.movel .ref p, html.movel .metcomo, html.movel .metha { font-size: 14px; }
 html.movel .satsvg { width: 100%; margin-bottom: 14px; }
 html.movel .satfatos { grid-template-columns: 1fr; }
 html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size: 12px; }
+
+/* ---------- TV: novidades vindas do celular ---------- */
+html:not(.movel) .hEsq { padding-top: 52px; padding-bottom: 30px; }
+html:not(.movel) .hTit { font-size: 86px; line-height: .98; margin: 24px 0 18px; }
+html:not(.movel) .hSub { font-size: 25px; max-width: 1110px; }
+html:not(.movel) .hCards { margin-top: 32px; gap: 28px; }
+html:not(.movel) .card { min-height: 400px; padding: 26px 32px 24px; }
+html:not(.movel) .card .ico { width: 60px; height: 60px; }
+html:not(.movel) .cTit { margin-top: 12px; font-size: 48px; }
+html:not(.movel) .cTxt { margin-top: 8px; font-size: 21px; }
+html:not(.movel) .cNum { padding-top: 16px; font-size: 19px; } html:not(.movel) .cNum b { font-size: 44px; }
+html:not(.movel) .cIr { margin-top: 12px; font-size: 21px; }
+html:not(.movel) .badge { top: 26px; right: 26px; }
+.hCred { display: none; }
+html:not(.movel) .hCred { display: block; margin-top: 22px; background: var(--card); border-radius: 22px; box-shadow: var(--sh); padding: 18px 22px; }
+html:not(.movel) .hCred p { margin: 0; font-size: 19px; line-height: 1.4; color: #3a3833; }
+html:not(.movel) .hCred p b { color: var(--fg); font-weight: 700; }
+html:not(.movel) .hIg { display: flex; gap: 10px; margin-top: 12px; }
+html:not(.movel) .hIg a { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 12px; background: var(--soft); color: var(--fg); text-decoration: none; }
+html:not(.movel) .hIg svg { width: 22px; height: 22px; flex: none; }
+html:not(.movel) .hIg span { display: flex; align-items: baseline; gap: 8px; }
+html:not(.movel) .hIg b { font-size: 17px; font-weight: 700; }
+html:not(.movel) .hIg small { font-size: 14px; color: var(--muted); }
+html:not(.movel) .tiles { grid-template-columns: minmax(0, 1fr); }
+html:not(.movel) .equiv { display: none; }
+html:not(.movel) .tile.destaque { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: 32px; align-items: center; min-height: 0; padding: 20px 28px 22px; }
+html:not(.movel) .tile.destaque .tcab { grid-column: 1 / -1; }
+html:not(.movel) .tile.destaque .ha { grid-column: 1; grid-row: 2 / span 2; font-size: 84px; padding-top: 6px; }
+html:not(.movel) .tile.destaque .ha .haPct, html:not(.movel) .tile.destaque .lado { display: none; }
+html:not(.movel) .tile.destaque .rot { grid-column: 2; grid-row: 2; align-self: end; font-size: 20px; margin: 0 0 8px; }
+html:not(.movel) .pctTV { display: block; grid-column: 2; grid-row: 3; align-self: start; justify-self: start; padding: 10px 20px; border-radius: 999px; background: #fff; color: var(--red); font-size: 22px; font-weight: 800; line-height: 1.25; text-align: center; white-space: nowrap; }
+html:not(.movel) .pctTV:empty { display: none; }
+html:not(.movel) .tile.destaque .surpBtn { grid-column: 3; grid-row: 2 / span 2; margin: 0; font-size: 19px; padding: 14px 24px; }
+html:not(.movel) .tile { padding: 18px 18px 16px; }
+html:not(.movel) .eq .ico { right: 14px; top: 14px; width: 46px; height: 46px; }
+html:not(.movel) .eq .tcab { padding-right: 50px; font-size: 16px; }
+html:not(.movel) .eq b { font-size: 50px; }
+html:not(.movel) .haPct { display: table; margin: 8px 0 0; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--red); font-size: 15px; font-weight: 800; letter-spacing: 0; line-height: 1.3; }
+.reiniciaTV { background: var(--red); color: #fff; }
+html:not(.movel) .linha1 button { padding-left: 11px; padding-right: 11px; }   /* cabe o Reiniciar com "Todo o período" */
+.reiniciaTV:hover { background: #c00017; }
+html.movel .reiniciaTV { display: none; }
+html:not(.movel) .surpBtn { display: block; align-self: flex-start; margin-top: 12px; padding: 9px 16px; font-size: 16px; background: var(--red); color: #fff; }
+html:not(.movel) .surpBtn:hover { background: #c00017; }
+html:not(.movel) .surp { position: absolute; padding: 40px; }
+html:not(.movel) .surpCaixa { max-width: 1240px; max-height: 1000px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 44px; align-content: start; padding: 44px 52px 40px; border-radius: 28px; }
+html:not(.movel) .surpCaixa > * { grid-column: 1; }
+html:not(.movel) .surpFecha { right: 24px; top: 22px; width: 48px; height: 48px; font-size: 20px; }
+html:not(.movel) .surpTag { justify-self: start; font-size: 16px; padding: 6px 14px; }
+html:not(.movel) .surpRec { font-size: 21px; padding: 12px 16px; }
+html:not(.movel) .surpLead { font-size: 24px; }
+html:not(.movel) .surpHa { font-size: 92px; }
+html:not(.movel) .surpHa small { font-size: 26px; }
+html:not(.movel) .surpTxt { font-size: 19px; }
+html:not(.movel) .surpEq { grid-template-columns: 60px auto 1fr; padding: 12px 18px; column-gap: 16px; }
+html:not(.movel) .surpEq .ico { width: 60px; height: 60px; }
+html:not(.movel) .surpEq b { font-size: 46px; }
+html:not(.movel) .surpEq span { font-size: 20px; }
+html:not(.movel) .surpOu { font-size: 15px; }
+html:not(.movel) .surpCaixa > .surpFim { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; align-self: start; padding: 28px 30px; border-radius: 22px; }
+html:not(.movel) .surpFim h3 { font-size: 32px; }
+html:not(.movel) .surpFim p { font-size: 20px; margin-top: 12px; }
+html:not(.movel) .surpLink { font-size: 19px; padding: 14px 18px; margin-top: 18px; }
+html:not(.movel) .surpCaixa > .surpOk { grid-column: 2; grid-row: 5; align-self: end; font-size: 19px; padding: 15px; margin-top: 18px; }
+
+/* TV: topo igual ao app (anos + Todo o período, data da imagem, Acumulado) */
+html:not(.movel) .topo { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 6px; }
+html:not(.movel) .linha1 { display: contents; }
+html:not(.movel) #inicio { order: 1; }
+html:not(.movel) #modos { display: none; }
+html:not(.movel) #anos { order: 2; }
+html:not(.movel) .anoMovel { order: 3; display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 999px; padding: 4px 6px 4px 4px; }
+html:not(.movel) .anoMovel > :not(#dataSel):not([for="dataSel"]) { display: none; }
+html:not(.movel) .anoMovel .tit { margin: 0 2px 0 12px; }
+html:not(.movel) #dataSel { font: inherit; font-size: 17px; font-weight: 600; color: var(--fg); padding: 8px 38px 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23161616' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px; }
+html:not(.movel) #dataSel:disabled { opacity: .5; cursor: default; }
+html:not(.movel) .subEvol { order: 4; display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; cursor: pointer; padding: 9px 14px; background: var(--soft); border-radius: 999px; }
+html:not(.movel) .subEvol[hidden] { display: none; }
+html:not(.movel) .subEvol input { width: 20px; height: 20px; margin: 0; accent-color: var(--red); cursor: pointer; }
+html:not(.movel) .subEvol span { display: none; }
+html:not(.movel) .nav { order: 5; margin-left: auto; }
+html:not(.movel) .trilho { order: 6; flex: 0 0 100%; }
+html:not(.movel) .pctTV { white-space: normal; text-align: left; line-height: 1.2; border-radius: 18px; padding: 10px 18px; }
+/* capa do app (só celular): arte do Clima tá Tenso + Iniciar */
+.capa { display: none; }
+html.movel .capa:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #1d63c4 url(img/capa.webp) center / cover; transition: opacity .45s ease; }
+html.movel .capa::before { content: ""; position: absolute; inset: 0; backdrop-filter: blur(24px); background: rgba(20,60,140,.25); }
+html.movel .capa.sai { opacity: 0; pointer-events: none; }
+html.movel.capaOn, html.movel.capaOn body { overflow: hidden; }
+.capaArte { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1080 / 1920; transform: translateX(-50%); }
+.capaArte img { display: block; width: 100%; height: 100%; }
+html.movel .capaIr { position: absolute; left: 50%; top: 50.5%; transform: translateX(-50%); font: 700 clamp(18px, 2.6dvh, 28px) "DM Sans", system-ui, sans-serif; letter-spacing: .02em;
+  color: #0f4fa8; background: #fff; border: 0; border-radius: 999px; padding: .6em 2.2em; cursor: pointer; box-shadow: 0 6px 22px rgba(0,30,80,.35); }
+.capaIr:active { transform: translateX(-50%) scale(.97); }
+.capaIr:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
 </style>
 </head>
 <body>
+<!-- ---------- capa (só no app) ---------- -->
+<div id="capa" class="capa" hidden>
+  <div class="capaArte">
+    <img src="img/capa.webp" alt="Casa aberta, 28/11, sábado, das 16h às 22h. O Clima tá Tenso." fetchpriority="high">
+    <button id="capaIr" class="capaIr">Iniciar</button>
+  </div>
+</div>
 <!-- ---------- home ---------- -->
 <div id="home" class="home">
   <div class="hEsq">
@@ -533,6 +636,7 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
       <div class="grupo" id="modos" role="group" aria-label="Modo do mapa"><span class="tit">Mapa</span></div>
       <div class="grupo" id="anos" role="group" aria-label="Ano"><span class="tit">Ano</span></div>
       <div class="grupo nav">
+        <button id="reiniciarTV" class="reiniciaTV" title="Volta para a semana com mais queimadas: 3 a 8 de setembro de 2024 (R)">↺ Reiniciar</button>
         <button id="metBtn" aria-haspopup="dialog" title="Como os dados foram obtidos (M)">ⓘ Metodologia</button>
         <button id="ant" aria-label="Anterior">◀</button>
         <button id="play" aria-pressed="false">▶ Reproduzir</button>
@@ -568,11 +672,13 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
           <div class="ha" id="ha"></div>
           <div class="rot" id="rot"></div>
           <div class="lado" id="lado"></div>
+          <div class="pctTV" id="pctTV"></div>
           <button class="surpBtn" id="surpBtn" aria-haspopup="dialog">Quanto isto representa?</button>
         </div>
         <div class="equiv" id="equiv" aria-live="polite">
           <div class="tile eq"><div class="tcab"><span><span class="tlbl">Equivale a</span>estádios Bento de Abreu</span></div><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="30" ry="22" fill="#5b5b5b"/><ellipse cx="32" cy="32" rx="24" ry="16.5" fill="#bfbfbf"/><rect x="14" y="21" width="36" height="22" rx="2" fill="#2f8f46"/><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="16" y="23" width="32" height="18"/><line x1="32" y1="23" x2="32" y2="41"/><circle cx="32" cy="32" r="4"/><rect x="16" y="28" width="4" height="8"/><rect x="44" y="28" width="4" height="8"/></g></svg><b id="eqEst"></b><button class="ajuda" aria-label="Mais informações" aria-expanded="false">?</button><div class="tnota">2,13 ha cada · estádio inteiro (OpenStreetMap)</div></div>
           <div class="tile eq"><div class="tcab"><span><span class="tlbl">Equivale a</span>Bosques Municipais de Marília</span></div><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="38" width="4" height="16" fill="#6b4a2b"/><rect x="30" y="34" width="5" height="21" fill="#6b4a2b"/><rect x="47" y="38" width="4" height="16" fill="#6b4a2b"/><circle cx="15" cy="30" r="11" fill="#3f8f4a"/><circle cx="49" cy="30" r="11" fill="#3f8f4a"/><circle cx="32" cy="23" r="15" fill="#2c7a3a"/><circle cx="27" cy="18" r="4" fill="#4fa85c" opacity=".7"/><rect x="4" y="54" width="56" height="4" rx="2" fill="#7da35f"/></svg><b id="eqBos"></b><button class="ajuda" aria-label="Mais informações" aria-expanded="false">?</button><div class="tnota">17,4 ha cada · Bosque Rangel Pietraroia (Prefeitura)</div></div>
+          <div class="tile eq"><div class="tcab"><span><span class="tlbl">Equivale a</span>aeroportos de Marília</span></div><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M3 57h58" stroke="#5b5b5b" stroke-width="4" stroke-linecap="round"/><rect x="5" y="42" width="32" height="15" rx="2" fill="#bfbfbf"/><rect x="5" y="42" width="32" height="4" rx="1" fill="#8a8a8a"/><g fill="#7fb2e0"><rect x="9" y="49" width="6" height="5" rx="1"/><rect x="18" y="49" width="6" height="5" rx="1"/><rect x="27" y="49" width="6" height="5" rx="1"/></g><rect x="45" y="32" width="7" height="25" fill="#8a8a8a"/><path d="M40 24h17l-2.5 8h-12Z" fill="#5b5b5b"/><rect x="43" y="26.5" width="11" height="3" rx="1" fill="#7fb2e0"/><g transform="rotate(-20 22 16)" fill="#2c6fb7"><rect x="4" y="13" width="36" height="7" rx="3.5"/><path d="M17 14h9l-7-12h-5Z"/><path d="M17 19h9l-7 12h-5Z"/><path d="M4 15h6l-3-8h-4Z"/></g></svg><b id="eqAer"></b><button class="ajuda" aria-label="Mais informações" aria-expanded="false">?</button><div class="tnota">57,9 ha cada · Aeroporto Estadual de Marília (OpenStreetMap)</div></div>
         </div>
       </div>
     </div>
@@ -676,6 +782,11 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
             <div class="refval">17,4 ha <small>= 173.600 m²</small></div>
             <p>Área informada pela Prefeitura de Marília. Outras fontes trazem valores diferentes: cerca de 10 ha (comunicado da Prefeitura, 2025), 20,5 ha (estudo científico) e 21,4 ha (OpenStreetMap). Foi usado o valor oficial.</p>
           </div>
+          <div class="ref">
+            <div class="refnome"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M3 57h58" stroke="#5b5b5b" stroke-width="4" stroke-linecap="round"/><rect x="5" y="42" width="32" height="15" rx="2" fill="#bfbfbf"/><rect x="5" y="42" width="32" height="4" rx="1" fill="#8a8a8a"/><g fill="#7fb2e0"><rect x="9" y="49" width="6" height="5" rx="1"/><rect x="18" y="49" width="6" height="5" rx="1"/><rect x="27" y="49" width="6" height="5" rx="1"/></g><rect x="45" y="32" width="7" height="25" fill="#8a8a8a"/><path d="M40 24h17l-2.5 8h-12Z" fill="#5b5b5b"/><rect x="43" y="26.5" width="11" height="3" rx="1" fill="#7fb2e0"/><g transform="rotate(-20 22 16)" fill="#2c6fb7"><rect x="4" y="13" width="36" height="7" rx="3.5"/><path d="M17 14h9l-7-12h-5Z"/><path d="M17 19h9l-7 12h-5Z"/><path d="M4 15h6l-3-8h-4Z"/></g></svg><span>Aeroporto Estadual de Marília</span></div>
+            <div class="refval">57,9 ha <small>= 579.000 m²</small></div>
+            <p>Área do sítio do aeroporto (pista, pátio, terminal e lote), medida no contorno do OpenStreetMap.</p>
+          </div>
           <p class="metha">1 hectare = 10.000 m², pouco mais que um campo de futebol oficial.</p>
         </aside>
       </div>
@@ -763,13 +874,13 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
       A.datas.reduce((b, x) => Math.abs(doy(x.d) - (m * 30.4 + 15)) < Math.abs(doy(b.d) - (m * 30.4 + 15)) ? x : b);
     FUNDO72.push(f.d);
   }
-  const HA_ESTADIO = 2.13, HA_BOSQUE = 17.4;      // Abreuzão (OSM, área total) · Bosque Rangel Pietraroia (Prefeitura)
-  const equiv = ha => { $("equiv").classList.toggle("off", ha == null); if (ha == null) { $("eqEst").textContent = $("eqBos").textContent = "–"; return; } $("eqEst").textContent = fmt(ha / HA_ESTADIO); $("eqBos").textContent = fmt(ha / HA_BOSQUE); };
-  const HA_AERO = 57.9;                            // Aeroporto Estadual de Marília (OSM way 956528630, área do sítio)
+  const HA_ESTADIO = 2.13, HA_BOSQUE = 17.4, HA_AERO = 57.9;      // Abreuzão (OSM, área total) · Bosque Rangel Pietraroia (Prefeitura)
+  const equiv = ha => { $("equiv").classList.toggle("off", ha == null); if (ha == null) { $("eqEst").textContent = $("eqBos").textContent = $("eqAer").textContent = "–"; return; } $("eqEst").textContent = fmt(ha / HA_ESTADIO); $("eqBos").textContent = fmt(ha / HA_BOSQUE); $("eqAer").textContent = eqN(ha / HA_AERO); };
+  //                                                Aeroporto Estadual de Marília (OSM way 956528630, área do sítio)
   const ICO_AERO = '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M3 57h58" stroke="#5b5b5b" stroke-width="4" stroke-linecap="round"/><rect x="5" y="42" width="32" height="15" rx="2" fill="#bfbfbf"/><rect x="5" y="42" width="32" height="4" rx="1" fill="#8a8a8a"/><g fill="#7fb2e0"><rect x="9" y="49" width="6" height="5" rx="1"/><rect x="18" y="49" width="6" height="5" rx="1"/><rect x="27" y="49" width="6" height="5" rx="1"/></g><rect x="45" y="32" width="7" height="25" fill="#8a8a8a"/><path d="M40 24h17l-2.5 8h-12Z" fill="#5b5b5b"/><rect x="43" y="26.5" width="11" height="3" rx="1" fill="#7fb2e0"/><g transform="rotate(-20 22 16)" fill="#2c6fb7"><rect x="4" y="13" width="36" height="7" rx="3.5"/><path d="M17 14h9l-7-12h-5Z"/><path d="M17 19h9l-7 12h-5Z"/><path d="M4 15h6l-3-8h-4Z"/></g></svg>';
   const eqN = v => v < 10 ? (Math.round(v * 10) / 10).toLocaleString("pt-BR") : fmt(v);
   const ICO_EST = '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="30" ry="22" fill="#5b5b5b"/><ellipse cx="32" cy="32" rx="24" ry="16.5" fill="#bfbfbf"/><rect x="14" y="21" width="36" height="22" rx="2" fill="#2f8f46"/><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="16" y="23" width="32" height="18"/><line x1="32" y1="23" x2="32" y2="41"/><circle cx="32" cy="32" r="4"/><rect x="16" y="28" width="4" height="8"/><rect x="44" y="28" width="4" height="8"/></g></svg>', ICO_BOS = '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="38" width="4" height="16" fill="#6b4a2b"/><rect x="30" y="34" width="5" height="21" fill="#6b4a2b"/><rect x="47" y="38" width="4" height="16" fill="#6b4a2b"/><circle cx="15" cy="30" r="11" fill="#3f8f4a"/><circle cx="49" cy="30" r="11" fill="#3f8f4a"/><circle cx="32" cy="23" r="15" fill="#2c7a3a"/><circle cx="27" cy="18" r="4" fill="#4fa85c" opacity=".7"/><rect x="4" y="54" width="56" height="4" rx="2" fill="#7da35f"/></svg>';
-  const eqHTML = ha => `<div class="eqs"><div class="eqtit2">Equivale a</div>${ICO_EST}<b>${eqN(ha / HA_ESTADIO)}</b><span>estádios Bento de Abreu</span>${ICO_BOS}<b>${eqN(ha / HA_BOSQUE)}</b><span>Bosques Municipais de Marília</span></div>`;
+  const eqHTML = ha => !movel ? "" : `<div class="eqs"><div class="eqtit2">Equivale a</div>${ICO_EST}<b>${eqN(ha / HA_ESTADIO)}</b><span>estádios Bento de Abreu</span>${ICO_BOS}<b>${eqN(ha / HA_BOSQUE)}</b><span>Bosques Municipais de Marília</span>${movel ? "" : `${ICO_AERO}<b>${eqN(ha / HA_AERO)}</b><span>aeroportos de Marília</span>`}</div>`;
   const SOMA = ANOS.reduce((s, a) => s + D.anos[a].total_ha, 0);
   const arred = v => { const p = 10 ** Math.floor(Math.log10(v)); return Math.ceil(v / p / 0.5) * 0.5 * p; };
   const MAXACC = arred(Math.max(...ANOS.map(a => D.anos[a].total_ha)));
@@ -811,13 +922,18 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
     // celular: home com "Clima tá Tenso" como título principal
     const hm = document.querySelector(".hMarca"), ht = document.querySelector(".hTit"), hs = document.querySelector(".hSub");
     hm._tv ??= hm.textContent; ht._tv ??= ht.textContent; hs._tv ??= hs.textContent;
-    hm.textContent = movel ? "Clima tá Tenso" : hm._tv;
-    ht.textContent = movel ? "O território de Marília vista do espaço" : ht._tv;
-    hs.textContent = movel ? "Imagens de satélite mostram o que acontece com o território de Marília. Escolha abaixo um tema para explorar os mapas, os números e a evolução ao longo dos anos." : hs._tv;
+    hm.textContent = "Clima tá Tenso";
+    ht.textContent = "O território de Marília vista do espaço";
+    hs.textContent = "Imagens de satélite mostram o que acontece com o território de Marília. Escolha abaixo um tema para explorar os mapas, os números e a evolução ao longo dos anos.";
     const s = Math.min(innerWidth / 1920, innerHeight / 1080), t = movel ? "" : `translate(-50%,-50%) scale(${s})`;
     palco.style.transform = t; home.style.transform = t;
   };
   addEventListener("resize", ajusta); ajusta();
+  // capa do app: aparece ao abrir (fora do link direto para o painel) e sai no "Iniciar"
+  { const capa = $("capa");
+    if (movel && location.hash !== "#queimadas") { capa.hidden = false; document.documentElement.classList.add("capaOn"); }
+    $("capaIr").onclick = () => { capa.classList.add("sai"); document.documentElement.classList.remove("capaOn"); scrollTo(0, 0);
+      setTimeout(() => { capa.hidden = true; }, 460); }; }
   // home: QR code e total
   $("qr").innerHTML = (window.QR || {}).svg || "";
   $("qrUrl").textContent = ((window.QR || {}).url || "").replace(/^https?:\/\//, "");
@@ -936,17 +1052,17 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
   rotulaModos(); addEventListener("resize", rotulaModos);
   $("acumChk").onchange = e => trocaModo(e.target.checked ? "acum" : "periodo");
   // ano em lista com setas (celular)
-  const anoSel = $("anoSel"), listaAnos = () => modo === "consol" || movel ? [...ANOS, TODOS] : ANOS;
+  const anoSel = $("anoSel"), listaAnos = () => [...ANOS, TODOS];
   function syncAno() {
     const L = listaAnos();
-    if (anoSel.options.length !== L.length) anoSel.innerHTML = L.map(a => `<option value="${a}">${a === TODOS ? (movel ? "Todo o período" : "2020–2025") : a}</option>`).join("");
+    if (anoSel.options.length !== L.length) anoSel.innerHTML = L.map(a => `<option value="${a}">${a === TODOS ? "Todo o período" : a}</option>`).join("");
     anoSel.value = ano; const i = L.indexOf(ano);
     $("anoMais").disabled = i >= L.length - 1; $("anoMenos").disabled = i <= 0;
   }
   anoSel.onchange = () => { para(); escolheAno(anoSel.value); };
   const passoAno = k => { const L = listaAnos(), i = L.indexOf(ano); if (L[i + k]) { para(); escolheAno(L[i + k]); } };
   $("anoMais").onclick = () => passoAno(1); $("anoMenos").onclick = () => passoAno(-1);
-  const bAnos = [...ANOS, TODOS].map(a => { const b = document.createElement("button"); b.textContent = a === TODOS ? "2020–2025" : a; b.dataset.a = a; b.onclick = () => { para(); escolheAno(a); }; $("anos").append(b); return b; });
+  const bAnos = [...ANOS, TODOS].map(a => { const b = document.createElement("button"); b.textContent = a === TODOS ? "Todo o período" : a; b.dataset.a = a; b.onclick = () => { para(); escolheAno(a); }; $("anos").append(b); return b; });
   const cache = {};
   const carrega = d => { if (!cache[d]) { cache[d] = new Image(); cache[d].src = `img/${d}.jpg`; } return cache[d]; };
   // imagem nítida (10 m) quando existir: mostra a leve na hora e troca quando a nítida terminar de carregar
@@ -1016,7 +1132,7 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
   }
   // celular: histórico acumulado mês a mês (pela data do fogo); em 2020–2025, os seis anos somados
   const vistaMes = () => movel && modo === "consol" && (ano === TODOS || mesAMes);   // 2020–2025: sempre mês a mês
-  const T72 = () => movel && ano === TODOS && modo !== "consol";                        // acúmulo/período em 2020–2025: 72 meses
+  const T72 = () => ano === TODOS && modo !== "consol";                        // acúmulo/período em 2020–2025: 72 meses
   const nDat = () => T72() ? N72 : D.anos[ano].datas.length;
   function acumMes() {
     const m = Array(12).fill(0);
@@ -1062,10 +1178,12 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
       const c = ref.pts.filter(p => p[0] <= x + .01), y = c[c.length - 1][1];
       ref.area.setAttribute("d", ref.lin(c) + `L${x},${base()}L${G.l},${base()}Z`);
       ref.txt.textContent = `${fmt(ACC72[idx])} ha`; ref.txt.setAttribute("y", Math.max(y - 12, 22));
+      dica(x, y, `<div class="dt">Recorte · acumulado</div><div class="per">jan 2020 a ${MES[idx % 12]} ${ANOS[Math.floor(idx / 12)]}</div><div class="val">${fmt(ACC72[idx])} ha</div><div class="sub">queimados desde jan 2020</div>`);
     } else {
       ref.cols.forEach((r, i) => r.setAttribute("fill", i === idx ? "#e3001b" : i < idx ? "#ffb3b3" : "#dedede"));
       ref.txt.textContent = NOVO72[idx] >= 1 ? `+${fmt(NOVO72[idx])} ha` : "0 ha";
       ref.txt.setAttribute("y", Math.max(base() - NOVO72[idx] / ref.max * alto() - 8, 22));
+      dica(x, base() - NOVO72[idx] / ref.max * alto(), `<div class="dt">Recorte · mês</div><div class="per">${MES[idx % 12]} de ${ANOS[Math.floor(idx / 12)]}</div><div class="val">${fmt(NOVO72[idx])} ha</div><div class="sub">queimados no mês</div>`);
     }
   }
   function montaAnos() {
@@ -1156,7 +1274,8 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
   }
   dataSel.onchange = () => { para(); const v = +dataSel.value; if (vistaMes()) { mesSel = v; render(); } else vai(v); };
   function atualiza() {
-    if (movel) syncTempo();
+    { const b = $("ha").querySelector(".haPct"), t = b ? b.textContent.match(/^(.*% das queimadas) (.*)$/) : null; $("pctTV").innerHTML = t ? `${t[1]}<br>${t[2]}` : ""; }   // TV: selo ao lado do número
+    syncTempo();
     miniGraf();
     $("mapaRes").textContent = `· ${$("dia").textContent} ${$("ano").textContent}`.trim();
     $("legMini").textContent = $("legTxt").textContent;
@@ -1240,7 +1359,7 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
   function trocaModo(k) {
     para(); modo = k;
     bModos.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === modo));
-    if (movel) {                                                     // celular: "Evolução" fica marcado nas duas formas
+    {                                                                // "Acumulado" (checkbox) segue o modo
       if (modo !== "consol") ultEvo = modo;
       bModos[1].setAttribute("aria-pressed", modo !== "consol");
       $("subEvol").hidden = modo === "consol";
@@ -1250,18 +1369,15 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
     $("play").disabled = modo === "consol" && !movel;            // celular: na consolidada reproduz ano a ano
     box.classList.toggle("semzoom", !podeZoom());
     if (!podeZoom()) { Z = 1; TX = TY = 0; } aplicaZoom();
-    bAnos.forEach(b => { if (b.dataset.a === TODOS) b.style.display = modo === "consol" ? "" : "none"; });
     if (modo === "consol") ano = TODOS;
-    else if (ano === TODOS && !movel) ano = "2024";
     escolheAno(ano, true);
   }
   function escolheAno(a, manterData) {
-    if (a === TODOS && modo !== "consol" && !movel) a = "2024";
     const mudou = a !== ano; ano = a;
     bAnos.forEach(b => b.setAttribute("aria-pressed", b.dataset.a === a));
     syncAno();
     if (a !== TODOS) D.anos[a].datas.forEach(x => carrega(x.d));
-    else if (movel && modo !== "consol") FUNDO72.forEach(carrega);
+    else if (modo !== "consol") FUNDO72.forEach(carrega);
     if (mudou || !manterData) idx = 0;
     monta(); vai(idx);
   }
@@ -1312,7 +1428,7 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
       $("ha").innerHTML = `${fmt(acum ? ACC72[idx] : NOVO72[idx])}<small>ha</small>`;
       $("rot").textContent = acum ? `queimados de jan de 2020 até o fim de ${MES[m]} de ${Y}` : `queimados em ${MES[m]} de ${Y}`;
       $("gTit").textContent = acum ? "Queimadas acumuladas, 2020 a 2025" : "Queimadas não acumuladas, mês a mês, 2020 a 2025";
-      $("gExp").textContent = acum ? "Área queimada somada desde jan/2020, mês a mês (ha). Use a linha do tempo abaixo para escolher o mês." : "Área queimada em cada mês (ha). Use a linha do tempo abaixo para escolher o mês.";
+      $("gExp").textContent = acum ? `Área queimada somada desde jan/2020, mês a mês (ha). Use a linha do tempo${movel ? " abaixo" : ""} para escolher o mês.` : `Área queimada em cada mês (ha). Use a linha do tempo${movel ? " abaixo" : ""} para escolher o mês.`;
       $("legTxt").textContent = acum ? "área queimada desde jan 2020 até este mês" : "área queimada neste mês";
       $("modoTxt").textContent = acum ? "As áreas se somam mês a mês, de 2020 a 2025." : `Só o que queimou em ${MES[m]} de ${Y}.`;
       equiv(null);
@@ -1327,23 +1443,23 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
     const pctAno = v => { const p = A.total_ha > 0 ? v / A.total_ha * 100 : 0; return (p > 0 && p < 10 ? Math.round(p * 10) / 10 : Math.round(p)).toLocaleString("pt-BR"); };
     const nuvem = !movel && x.nuvem >= 1 ? `<br><span style="color:var(--muted);font-size:17px">Nuvem sobre o município: ${x.nuvem}%</span>` : "";
     if (modo === "acum") {
-      $("ha").innerHTML = `${fmt(P.acc[idx])}<small>ha</small>${movel ? `<span class="haPct">${pctAno(P.acc[idx])}% das queimadas do ano todo</span>` : ""}`; $("rot").textContent = `queimados em ${Y} até esta data`;
+      $("ha").innerHTML = `${fmt(P.acc[idx])}<small>ha</small><span class="haPct">${pctAno(P.acc[idx])}% das queimadas do ano todo</span>`; $("rot").textContent = `queimados em ${Y} até esta data`;
       lado.innerHTML = movel ? "" : `Ano todo: <b>${fmt(A.total_ha)} ha</b>${nuvem}`;
-      $("gTit").textContent = movel ? `Queimadas acumuladas em ${Y}` : `Evolução do acúmulo de queimadas em ${Y}`;
+      $("gTit").textContent = `Queimadas acumuladas em ${Y}`;
       $("gExp").textContent = "Área queimada acumulada desde 1º de janeiro (ha). Cinza = o ano inteiro.";
       $("legTxt").textContent = "área queimada no ano até esta data";
       $("modoTxt").textContent = "As áreas ficam no mapa até o fim do ano.";
-      equiv(idx === A.datas.length - 1 ? P.acc[idx] : null);
+      equiv(P.acc[idx]);
       surpDado = { lead: idx === A.datas.length - 1 ? `Em ${Y}, o fogo queimou` : `De 1º de janeiro a ${dia} de ${Y}, o fogo queimou`, ha: P.acc[idx] };
     } else {
       const ant = idx > 0 ? dataBR(A.datas[idx - 1].d)[0] : `1 jan`;
-      $("ha").innerHTML = `${fmt(P.novo[idx])}<small>ha</small>${movel ? `<span class="haPct">${pctAno(P.novo[idx])}% das queimadas do ano todo</span>` : ""}`; $("rot").textContent = `queimados entre ${ant} e ${dia}`;
+      $("ha").innerHTML = `${fmt(P.novo[idx])}<small>ha</small><span class="haPct">${pctAno(P.novo[idx])}% das queimadas do ano todo</span>`; $("rot").textContent = `queimados entre ${ant} e ${dia}`;
       lado.innerHTML = movel ? "" : `Ano todo: <b>${fmt(A.total_ha)} ha</b>${nuvem}`;   // celular: % do ano ao lado do número
-      $("gTit").textContent = movel ? `Queimadas não acumuladas em ${Y}` : `Queimadas por período em ${Y}`;
+      $("gTit").textContent = `Queimadas não acumuladas em ${Y}`;
       $("gExp").textContent = "Área queimada nova em cada imagem, desde a imagem anterior (ha).";
       $("legTxt").textContent = "área queimada neste período";
       $("modoTxt").textContent = `Só o que queimou entre ${ant} e ${dia}.`;
-      equiv(null);
+      equiv(P.novo[idx]);
       surpDado = { lead: `Entre ${ant} e ${dia} de ${Y}, o fogo queimou`, ha: P.novo[idx] };
     }
     atualiza();
@@ -1431,6 +1547,7 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
   $("inicio").onclick = () => { location.hash = ""; };
   $("voltarIni").onclick = () => { location.hash = ""; };
   $("reiniciar").onclick = () => { reinicia(); scrollTo({ top: 0, behavior: "smooth" }); };
+  $("reiniciarTV").onclick = () => reinicia();
   // celular: tocar no Recorte (no mapa) leva de volta ao filtro, que pisca
   const vaiFiltro = () => {
     if (!movel) return;
@@ -1455,16 +1572,18 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
     if (e.key === "ArrowRight") { para(); passo(1); }
     else if (e.key === "ArrowLeft") { para(); passo(-1); }
     else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      para(); const L = modo === "consol" ? [...ANOS, TODOS] : ANOS, i = L.indexOf(ano), j = i + (e.key === "ArrowDown" ? 1 : -1);
+      para(); const L = [...ANOS, TODOS], i = L.indexOf(ano), j = i + (e.key === "ArrowDown" ? 1 : -1);
       if (L[j]) escolheAno(L[j]);
     }
-    else if (e.key === " ") { if (modo !== "consol") $("play").click(); }
-    else if (["1","2","3"].includes(k)) trocaModo(MODOS[+k-1][0]);
+    else if (e.key === " ") $("play").click();
+    else if (k === "a") { $("acumChk").checked = !$("acumChk").checked; $("acumChk").onchange({ target: $("acumChk") }); }
     else if (k === "+" || k === "=") $("zMais").click();
     else if (k === "-" || k === "_") $("zMenos").click();
     else if (k === "0") $("zReset").click();
     else if (k === "n") $("zNomes").click();
     else if (k === "g") foco();
+    else if (k === "r") reinicia();
+    else if (k === "q" && !movel) abreSurp();
     else if (k === "e" && !movel) expande();
     else if (e.key === "Escape" && palco.classList.contains("foco")) foco(false);
     else if (k === "f") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
@@ -1472,15 +1591,16 @@ html.movel .satfatos dd { font-size: 14px; } html.movel .satfatos dt { font-size
     e.preventDefault();
   });
   trocaModo("consol");
-  // celular: começa (e "Reiniciar" volta) na semana com mais queimadas, 3 a 8 set 2024, não acumuladas
+  // começa (e "Reiniciar" volta) na semana com mais queimadas, 3 a 8 set 2024, não acumuladas
   function reinicia() {
     para(); surp.hidden = true; fechaAjuda();
+    if (!movel) { met.hidden = true; if (palco.classList.contains("foco")) foco(false); if (expandido) expande(false); }
     const dir = document.querySelector(".dir"); if (dir.classList.contains("recolhido")) $("mapaTog").click();
     $("zReset").click(); $("rotulos").classList.remove("off"); $("zNomes").setAttribute("aria-pressed", "true");
     mesAMes = false; trocaModo("periodo"); escolheAno("2024");
     const i = D.anos["2024"].datas.findIndex(x => x.d === "2024-09-08"); if (i >= 0) vai(i);
   }
-  if (movel) reinicia();
+  reinicia();
   rota();
 })();
 </script>
